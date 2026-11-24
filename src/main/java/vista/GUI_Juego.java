@@ -4,6 +4,7 @@
  */
 package vista;
 
+import controlador.ReproductorDeSonidos;
 import java.awt.event.ActionListener;
 
 /**
@@ -11,17 +12,16 @@ import java.awt.event.ActionListener;
  * @author cisaa
  */
 public class GUI_Juego extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(GUI_Juego.class.getName());
  
     private PanelMulti panelMulti;
     private java.awt.CardLayout tarjetas;
     /**
      * Creates new form GUI_Juego
      */
-    public GUI_Juego() {
+    public GUI_Juego() { 
         initComponents();
         configurarPaneles();
+    ReproductorDeSonidos.reproductorMusica("Ambientacion.mp3.mpeg");
     }
     
     public void addButtonListener(ActionListener listener){ 
@@ -55,11 +55,27 @@ public class GUI_Juego extends javax.swing.JFrame {
     public void habilitarRespuestas(boolean habilitar) {
         panelMulti.habilitarOpciones(habilitar);
     }
-  
+  //Cambia el color de la opcion selecionada 
+    public void cambioColor(int opcion,boolean correcta){
+      //Envia la informacion al panel  
+       panelMulti.CambiarColor(opcion, correcta);  
+    }
+    
+    //Restaurar los colores 
+    public void restaurarColores(){
+        panelMulti.restaurarColor();
+    }
+     
     public void mostrarPregunta(String pregunta){
         lblOperacion.setText(pregunta);
     }
     
+    public void mostrarInformacion(String nivel, int puntos, int vidas, int racha){
+        lblNivel.setText(nivel); 
+        lblPuntos.setText("Puntos: " + puntos);
+        lblVidas.setText("Vidas: "+ vidas);
+        lblRacha.setText("Racha: "+ racha);
+    }
     
     /**
      * This method is called from within the constructor to initialize the form.
@@ -74,6 +90,15 @@ public class GUI_Juego extends javax.swing.JFrame {
         btnSiguiente = new javax.swing.JButton();
         btnAnterior = new javax.swing.JButton();
         pnlContenidoPregunta = new javax.swing.JPanel();
+        lblVidas = new javax.swing.JLabel();
+        lblRacha = new javax.swing.JLabel();
+        lblPuntos = new javax.swing.JLabel();
+        lblNivel = new javax.swing.JLabel();
+        lblFondoPuntos = new javax.swing.JLabel();
+        lblFondoNivel1 = new javax.swing.JLabel();
+        lblFondoNivel = new javax.swing.JLabel();
+        lblFondoRacha = new javax.swing.JLabel();
+        lblFondoVidas = new javax.swing.JLabel();
         lblOperacion = new javax.swing.JLabel();
         lblPregunta = new javax.swing.JLabel();
         btnVolverMenu = new javax.swing.JButton();
@@ -94,6 +119,11 @@ public class GUI_Juego extends javax.swing.JFrame {
         btnAnterior.setBorderPainted(false);
         btnAnterior.setContentAreaFilled(false);
         btnAnterior.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/images/anteriorOn (2).png"))); // NOI18N
+        btnAnterior.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAnteriorActionPerformed(evt);
+            }
+        });
         pnlBack.add(btnAnterior, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 150, 90, 80));
 
         pnlContenidoPregunta.setOpaque(false);
@@ -112,12 +142,43 @@ public class GUI_Juego extends javax.swing.JFrame {
 
         pnlBack.add(pnlContenidoPregunta, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 170, -1, -1));
 
-        lblOperacion.setFont(new java.awt.Font("Showcard Gothic", 1, 18)); // NOI18N
-        pnlBack.add(lblOperacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 90, 240, 30));
+        lblVidas.setFont(new java.awt.Font("Yu Gothic UI Semibold", 0, 10)); // NOI18N
+        lblVidas.setText("Vida");
+        pnlBack.add(lblVidas, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 10, 50, 10));
 
-        lblPregunta.setFont(new java.awt.Font("Showcard Gothic", 1, 12)); // NOI18N
+        lblRacha.setFont(new java.awt.Font("Yu Gothic UI Semibold", 0, 10)); // NOI18N
+        lblRacha.setText(" Racha");
+        pnlBack.add(lblRacha, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 0, 50, 30));
+
+        lblPuntos.setFont(new java.awt.Font("Yu Gothic UI Semibold", 0, 10)); // NOI18N
+        lblPuntos.setText(" Puntos");
+        pnlBack.add(lblPuntos, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 0, -1, 30));
+
+        lblNivel.setFont(new java.awt.Font("Yu Gothic UI Semibold", 0, 10)); // NOI18N
+        lblNivel.setText("Nivel");
+        pnlBack.add(lblNivel, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 10, -1, -1));
+
+        lblFondoPuntos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Amarrillo.png"))); // NOI18N
+        pnlBack.add(lblFondoPuntos, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 0, -1, 30));
+
+        lblFondoNivel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Morado.png"))); // NOI18N
+        pnlBack.add(lblFondoNivel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 10, -1, -1));
+
+        lblFondoNivel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Morado.png"))); // NOI18N
+        pnlBack.add(lblFondoNivel, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 10, -1, -1));
+
+        lblFondoRacha.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Naranja.png"))); // NOI18N
+        pnlBack.add(lblFondoRacha, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 0, -1, 30));
+
+        lblFondoVidas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Rojo.png"))); // NOI18N
+        pnlBack.add(lblFondoVidas, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 0, 50, 30));
+
+        lblOperacion.setFont(new java.awt.Font("Showcard Gothic", 1, 18)); // NOI18N
+        pnlBack.add(lblOperacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 130, 240, 30));
+
+        lblPregunta.setFont(new java.awt.Font("Yu Gothic UI Semibold", 1, 18)); // NOI18N
         lblPregunta.setText("Selecciona la respuesta correcta:");
-        pnlBack.add(lblPregunta, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 150, 240, 30));
+        pnlBack.add(lblPregunta, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 100, 270, 30));
 
         btnVolverMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Menu.png"))); // NOI18N
         btnVolverMenu.setBorderPainted(false);
@@ -154,39 +215,32 @@ public class GUI_Juego extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnVolverMenuActionPerformed
 
+    private void btnAnteriorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAnteriorActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnAnteriorActionPerformed
+
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new GUI_Juego().setVisible(true));
-    }
+    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAnterior;
     private javax.swing.JButton btnSiguiente;
     private javax.swing.JButton btnVolverMenu;
     private javax.swing.JLabel lblFondo;
+    private javax.swing.JLabel lblFondoNivel;
+    private javax.swing.JLabel lblFondoNivel1;
+    private javax.swing.JLabel lblFondoPuntos;
+    private javax.swing.JLabel lblFondoRacha;
+    private javax.swing.JLabel lblFondoVidas;
+    private javax.swing.JLabel lblNivel;
     private javax.swing.JLabel lblOperacion;
     private javax.swing.JLabel lblPanel;
     private javax.swing.JLabel lblPregunta;
+    private javax.swing.JLabel lblPuntos;
+    private javax.swing.JLabel lblRacha;
+    private javax.swing.JLabel lblVidas;
     private javax.swing.JPanel pnlBack;
     private javax.swing.JPanel pnlContenidoPregunta;
     // End of variables declaration//GEN-END:variables

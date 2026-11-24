@@ -17,7 +17,7 @@ public abstract class Niveles implements Validar{
     private boolean desbloqueado;
     private boolean completado;
     private String pregunta;
-
+    
     //Constructor sin parametros 
     public Niveles() {
     }
@@ -87,6 +87,8 @@ public abstract class Niveles implements Validar{
     public abstract String getDificultad();
 
     public abstract String getOperaciones();
+    
+    public abstract String[] getOpciones();
     
     @Override
     public abstract boolean ValidarRespuesta(String respuesta);

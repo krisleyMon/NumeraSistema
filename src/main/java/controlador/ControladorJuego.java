@@ -13,7 +13,10 @@ import modelo.Niveles;
 import modelo.Piramide;
 import vista.GUI_Juego;
 import vista.GUI_Portada;
+import controlador.ReproductorDeSonidos;
 
+import modelo.InfoPartida;
+import vista.GUI_Resultados;
 /**
  *
  * @author cisaa
@@ -26,7 +29,6 @@ public class ControladorJuego implements ActionListener {
     private Niveles preguntaActual;
     private Piramide piramide;
     private Jugador jugador;
-
     private int nivelActual = 0; //0 es igual al nivel1
     private int numeroPregunta = 0; //0 es igual al apregunta número 1
     private boolean preguntaRespondida = false; //Esto para que cada pregunta inicie en falsa
@@ -35,22 +37,13 @@ public class ControladorJuego implements ActionListener {
         this.vistaJuego = vistaJuego;
         this.vista = vista;
         banco = new BancoPreguntas();
-        banco.cargarPreguntas();
-
+        jugador = new Jugador("JUGADOR", 0, 3, 0, 1);
         piramide = new Piramide();
         //Falta para pedir nombre
 
         vistaJuego.addButtonListener(this);
-
         cargarPregunta();
-    }
-
-
-    private void actualizarInformacion() {
-        Niveles nivel = piramide.obtenerNivel(nivelActual + 1);
-
-        //
-    }//Fin del metodo
+    }//Fin constructor
 
     @Override
     public void actionPerformed(ActionEvent e) {
@@ -59,23 +52,29 @@ public class ControladorJuego implements ActionListener {
             case "MENU": //Menú
                 volverMenu();
                 break;
+             case "SIGUIENTE":
+                siguientePregunta();
+                break;
+            case "ANTERIOR":
+               PreguntaAnterior();
+                break;
+            
             case "OP1": //Opciones
                 responder(vistaJuego.obtenerRespuestaMultiple(1));
                 break;
             case "OP2":
-                responder(vistaJuego.obtenerRespuestaMultiple(1));
+                responder(vistaJuego.obtenerRespuestaMultiple(2));
                 break;
             case "OP3":
-                responder(vistaJuego.obtenerRespuestaMultiple(1));
+                responder(vistaJuego.obtenerRespuestaMultiple(3));
                 break;
             case "OP4":
-                responder(vistaJuego.obtenerRespuestaMultiple(1));
+                responder(vistaJuego.obtenerRespuestaMultiple(4));
                 break;
-            case "SIGUIENTE":
-                //Siguiente
-                break;
+          
+        
         }//Fin switch
-    }
+    }//Fin metodo
 
     public void volverMenu() {
         vistaJuego.dispose();
@@ -92,51 +91,88 @@ public class ControladorJuego implements ActionListener {
         vistaJuego.habilitarRespuestas(false);
 
         if (preguntaActual.ValidarRespuesta(respuesta)) {
-            //jugador.respuestaCorrecta(); //Falta
+            jugador.respuestaCorrecta(); //Falta vista o joptionpane
 
         } else {
-            //jugador.respuestaIncorrecta(); //Falta
-
-            //Falta conectar cuando una respuesta es incorrecta, y si va a ser vista o joptionPane
+            jugador.respuestaIncorrecta(); //Falta vista o joptionpane
+            //Falta no comprendo del todo
         }//Fin else
 
-//        actualizarInformacion();
-//        
-//        if(!jugador.tieneVidas()){ //Si el jugador no tiene vidas esto reinicia el nivel
-//            reiniciarNivel();
-//        
-//        }else if (numeroPregunta == preguntaActual.getCantidadEjercicios() -1){
-//            terminarNivel();
-//        }
+        actualizarInformacion();
+        if (!jugador.tieneVidas()) { //Si el jugador no tiene vidas esto reinicia el nivel
+            reiniciarNivel();
+        } else if (numeroPregunta == preguntaActual.getCantidadEjercicios() - 1) {
+           // terminarNivel();
+        }//Fin de if else
     }//Fin metodo
-    
-    public void cargarPregunta() {
-        //preguntaActual = banco.obtenerPreguntas(0, 0); //Esto carga solo la pregunta 1
-        //preguntaActual = banco.obtenerPreguntas(preguntaActual, numeroPregunta);
 
-        Nivel1 pregunta = (Nivel1) preguntaActual;
+    public void cargarPregunta() {
+        preguntaActual = banco.obtenerPreguntas(nivelActual, numeroPregunta);
 
         vistaJuego.mostrarPregunta(preguntaActual.getPregunta());
-        vistaJuego.mostrarOpciones(pregunta.getOpciones());
+        vistaJuego.mostrarOpciones(preguntaActual.getOpciones());
         vistaJuego.habilitarRespuestas(true);
 
         preguntaRespondida = false;
-        //a
-        //
+        actualizarInformacion();
     }//FIN cargarPregunta
-    
-    //Esto para cuando el jugador se queda sin vidas, se debe de reiniciar el nivel actual
-    private void reiniciarNivel(){
-        //Debemos elegir si es joptionPane o vista
-        //Y metodos
+
+    private void actualizarInformacion() {
+        Niveles nivel = piramide.obtenerNivel(nivelActual + 1);
+        vistaJuego.mostrarInformacion("NIVEL " + nivel.getNumeroNivel() + " - " + nivel.getDificultad(),
+                jugador.getPuntos(), jugador.getVidas(), jugador.getRacha());
     }//Fin metodo
 
-    private void terminarNivel() {
-        piramide.completarNivel(nivelActual + 1); //Desbloquea el siguiente nivel
-        jugador.agregarvida(); //Esto es para su vida extra
+   public void mostrarResultados(){
+      GUI_Resultados vistaResultados = new GUI_Resultados();
+      InfoPartida info = new InfoPartida(jugador);
+      ControladorInfoNivel controlador = new ControladorInfoNivel(vistaResultados, info, vista);
+      vistaJuego.dispose();
+      vistaResultados.setLocationRelativeTo(null);
+      vistaResultados.setVisible(true);
+        
+       
+   }
+    
+    
+    
+    
+    private void siguientePregunta(){
+        if(!preguntaRespondida){
+            return;
+        }//Fin if
+        if(numeroPregunta< preguntaActual.getCantidadEjercicios()-1){
+         numeroPregunta++;
+        cargarPregunta();
+        } else{
+        mostrarResultados();
+        }
+       
+    }//Fin metodo
+    
+  public void PreguntaAnterior(){
+      if(numeroPregunta>0){
+          numeroPregunta--;
+          cargarPregunta();
+      }
+  }
+    
 
-        //Debemos elegir si es joptionPane o vista
-        volverMenu();
+//Esto para cuando el jugador se queda sin vidas, se debe de reiniciar el nivel actual
+    private void reiniciarNivel() {
+        //Debemos elegir si es joptionPane o vista *****
+        jugador.reiniciarVidas();
+        numeroPregunta = 0;
+        cargarPregunta();
+    }//Fin metodo
+
+   private void terminarNivel() {
+     piramide.completarNivel(nivelActual + 1); //Desbloquea el siguiente nivel
+     jugador.agregarvida(); //Esto es para su vida extra
+
+        //Debemos elegir si es joptionPane o vista *****
+    volverMenu();
+   
     }//Fin metodo
 
 }//Fin de la clase
