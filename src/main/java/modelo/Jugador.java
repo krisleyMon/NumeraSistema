@@ -48,8 +48,8 @@ public class Jugador { //Falta comprar vida
     public int getNivelActual() {
         return nivelActual;
     }
-    
-    public int getRacha(){
+
+    public int getRacha() {
         return racha;
     }
 
@@ -67,42 +67,48 @@ public class Jugador { //Falta comprar vida
             vidas--;
         }
     }//Fin del metodo
-    
+
     //Esto es para saber si el jugador tienen vidas, p
-    public boolean tieneVidas(){
+    public boolean tieneVidas() {
         return vidas > 0;
     }//Fin del metodo
-    
+
     //Esto reinicia las vidas a 3
-    public void reiniciarVidas(){
+    public void reiniciarVidas() {
         vidas = 3;
     }//Fin del metodo
 
     //Esto le suma 5 puntos por cada respuesta correcta
-    public void respuestaCorrecta(){
+    public void respuestaCorrecta() {
         agregarPuntos(5);
         racha++;
     }//Fin del metodo
-    
+
     //Esto le quita una vida al jugador y reinicia la racha de respuestas correctas
-    public void respuestaIncorrecta(){
+    public void respuestaIncorrecta() {
         quitarvida();
         racha = 0;
     }//Fin del metodo
-    
+
     //Agrega y acumula los puntos que odtenga el jugador luego de completar algun nivel.
     public void agregarPuntos(int cantidad) {
         if (cantidad > 0) {
             puntos += cantidad;
-        }
-
+        }//Fin if
     }//fin del metodo
+
     //Actualiza el nivel en el que se encuentra el usuario
     public void cambiarNivelJugador(int nivel) {
         if (nivel >= 1 && nivel <= 3) {
             nivelActual = nivel;
         }//Fin if
+    }//fin del metodo
 
-    }//fin del metodo 
+    //Le resta puntos al jugador, solo si le alcanzan, esto es para comprar una vida
+    public void quitarPuntos(int cantidad) {
+        if (cantidad > 0 && puntos >= cantidad) {
+            puntos -= cantidad;
+        }//Fin if
+    }//Fin metodo
 
 }//Fin de la calse jugador
