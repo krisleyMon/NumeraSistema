@@ -29,8 +29,8 @@ public class GUI_TiendaDeVidas extends javax.swing.JFrame {
     //Muestra los puntos y el nivel actual
     public void mostrarInf(int puntos, int nivel){
         
-        lblPuntos.setText("Puntos: " + puntos);
-        lblNivel.setText("Nivel: " + nivel);
+        lblPuntos.setText(" Puntos: " + puntos + " "); 
+        lblNivel.setText(" Nivel: " + nivel + " ");
         
     }//Fin metodo
     
@@ -38,7 +38,7 @@ public class GUI_TiendaDeVidas extends javax.swing.JFrame {
     /*El <html>, es algo que no se vio en clases, pero es muy útil ya que no lanza todo en el mismo lugar,
     es decir no se desborda sino que pasa a la sieguiente línea*/
     public void mostrarMensaje(String mensaje){
-        lblInformacion.setText("<html>Detalles de compra: \n" + mensaje + ".<html>");
+        lblInformacion.setText("<html>" + mensaje + ".<html>");
     }//Fin metodo
     
     
@@ -74,19 +74,24 @@ public class GUI_TiendaDeVidas extends javax.swing.JFrame {
         pnlBack.add(btnComprar, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 110, -1, -1));
 
         lblInformacion.setFont(new java.awt.Font("Segoe UI Black", 0, 18)); // NOI18N
-        pnlBack.add(lblInformacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 200, 310, 100));
+        pnlBack.add(lblInformacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 190, 310, 100));
 
         lblTiendaDeVidas.setFont(new java.awt.Font("Segoe UI Black", 0, 24)); // NOI18N
         lblTiendaDeVidas.setForeground(new java.awt.Color(255, 255, 255));
         lblTiendaDeVidas.setText("Tienda de vidas");
         pnlBack.add(lblTiendaDeVidas, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 2, -1, 40));
 
-        lblPuntos.setBackground(new java.awt.Color(204, 0, 204));
-        lblPuntos.setText("Puntos");
-        pnlBack.add(lblPuntos, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, -1, -1));
+        lblPuntos.setBackground(new java.awt.Color(255, 255, 51));
+        lblPuntos.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
+        lblPuntos.setText(" Puntos ");
+        lblPuntos.setOpaque(true);
+        pnlBack.add(lblPuntos, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 90, -1));
 
+        lblNivel.setBackground(new java.awt.Color(204, 102, 255));
+        lblNivel.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
         lblNivel.setText("Nivel");
-        pnlBack.add(lblNivel, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 10, -1, -1));
+        lblNivel.setOpaque(true);
+        pnlBack.add(lblNivel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 360, -1, -1));
 
         lblCadaVidaCuesta.setFont(new java.awt.Font("Segoe UI Light", 1, 18)); // NOI18N
         lblCadaVidaCuesta.setText("Cada vida cuesta 20 puntos");

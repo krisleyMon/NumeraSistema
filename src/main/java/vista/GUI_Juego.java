@@ -74,9 +74,9 @@ public class GUI_Juego extends javax.swing.JFrame {
     
     public void mostrarInformacion(String nivel, int puntos, int vidas, int racha){
         lblNivel.setText(nivel); 
-        lblPuntos.setText("Puntos: " + puntos);
-        lblVidas.setText("Vidas: "+ vidas);
-        lblRacha.setText("Racha: "+ racha);
+        lblPuntos.setText(" Puntos: " + puntos + " ");
+        lblVidas.setText(" Vidas: "+ vidas + " ");
+        lblRacha.setText(" Racha: "+ racha + " ");
     }
     
 
@@ -93,11 +93,6 @@ public class GUI_Juego extends javax.swing.JFrame {
         lblPuntos = new javax.swing.JLabel();
         lblNivel = new javax.swing.JLabel();
         btnTiendaDeVidas = new javax.swing.JButton();
-        lblFondoPuntos = new javax.swing.JLabel();
-        lblFondoNivel1 = new javax.swing.JLabel();
-        lblFondoNivel = new javax.swing.JLabel();
-        lblFondoRacha = new javax.swing.JLabel();
-        lblFondoVidas = new javax.swing.JLabel();
         lblOperacion = new javax.swing.JLabel();
         lblPregunta = new javax.swing.JLabel();
         btnVolverMenu = new javax.swing.JButton();
@@ -143,22 +138,29 @@ public class GUI_Juego extends javax.swing.JFrame {
 
         pnlBack.add(pnlContenidoPregunta, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 170, -1, -1));
 
-        lblVidas.setFont(new java.awt.Font("Yu Gothic UI Semibold", 0, 10)); // NOI18N
+        lblVidas.setBackground(new java.awt.Color(255, 102, 204));
+        lblVidas.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
         lblVidas.setText("Vida");
-        pnlBack.add(lblVidas, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 10, 50, 10));
+        lblVidas.setOpaque(true);
+        pnlBack.add(lblVidas, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 10, 70, 20));
 
-        lblRacha.setFont(new java.awt.Font("Yu Gothic UI Semibold", 0, 10)); // NOI18N
+        lblRacha.setBackground(new java.awt.Color(255, 204, 51));
+        lblRacha.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
         lblRacha.setText(" Racha");
-        pnlBack.add(lblRacha, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 0, 50, 30));
+        lblRacha.setOpaque(true);
+        pnlBack.add(lblRacha, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 10, 80, 20));
 
-        lblPuntos.setFont(new java.awt.Font("Yu Gothic UI Semibold", 0, 10)); // NOI18N
+        lblPuntos.setBackground(new java.awt.Color(255, 255, 102));
+        lblPuntos.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
         lblPuntos.setText(" Puntos");
-        pnlBack.add(lblPuntos, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 0, -1, 30));
+        lblPuntos.setOpaque(true);
+        pnlBack.add(lblPuntos, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 10, 80, 20));
 
         lblNivel.setBackground(new java.awt.Color(204, 0, 255));
-        lblNivel.setFont(new java.awt.Font("Yu Gothic UI Semibold", 0, 10)); // NOI18N
+        lblNivel.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
         lblNivel.setText("Nivel");
-        pnlBack.add(lblNivel, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 10, -1, -1));
+        lblNivel.setOpaque(true);
+        pnlBack.add(lblNivel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, -1, -1));
 
         btnTiendaDeVidas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/botonTiendaVidas.png"))); // NOI18N
         btnTiendaDeVidas.setBorderPainted(false);
@@ -169,22 +171,7 @@ public class GUI_Juego extends javax.swing.JFrame {
                 btnTiendaDeVidasActionPerformed(evt);
             }
         });
-        pnlBack.add(btnTiendaDeVidas, new org.netbeans.lib.awtextra.AbsoluteConstraints(440, 330, -1, -1));
-
-        lblFondoPuntos.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Amarrillo.png"))); // NOI18N
-        pnlBack.add(lblFondoPuntos, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 0, -1, 30));
-
-        lblFondoNivel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Morado.png"))); // NOI18N
-        pnlBack.add(lblFondoNivel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 10, -1, -1));
-
-        lblFondoNivel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Morado.png"))); // NOI18N
-        pnlBack.add(lblFondoNivel, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 10, -1, -1));
-
-        lblFondoRacha.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Naranja.png"))); // NOI18N
-        pnlBack.add(lblFondoRacha, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 0, -1, 30));
-
-        lblFondoVidas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Rojo.png"))); // NOI18N
-        pnlBack.add(lblFondoVidas, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 0, 50, 30));
+        pnlBack.add(btnTiendaDeVidas, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 330, -1, -1));
 
         lblOperacion.setFont(new java.awt.Font("Showcard Gothic", 1, 18)); // NOI18N
         pnlBack.add(lblOperacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 130, 240, 30));
@@ -197,7 +184,7 @@ public class GUI_Juego extends javax.swing.JFrame {
         btnVolverMenu.setBorderPainted(false);
         btnVolverMenu.setContentAreaFilled(false);
         btnVolverMenu.setFocusPainted(false);
-        btnVolverMenu.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/images/MenuOff.png"))); // NOI18N
+        btnVolverMenu.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/images/PiraOn.png"))); // NOI18N
         btnVolverMenu.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnVolverMenuActionPerformed(evt);
@@ -208,6 +195,7 @@ public class GUI_Juego extends javax.swing.JFrame {
         lblPanel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Panelito.png"))); // NOI18N
         pnlBack.add(lblPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 40, -1, -1));
 
+        lblFondo.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
         lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/fondo0.png"))); // NOI18N
         pnlBack.add(lblFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, -1));
 
@@ -244,11 +232,6 @@ public class GUI_Juego extends javax.swing.JFrame {
     private javax.swing.JButton btnTiendaDeVidas;
     private javax.swing.JButton btnVolverMenu;
     private javax.swing.JLabel lblFondo;
-    private javax.swing.JLabel lblFondoNivel;
-    private javax.swing.JLabel lblFondoNivel1;
-    private javax.swing.JLabel lblFondoPuntos;
-    private javax.swing.JLabel lblFondoRacha;
-    private javax.swing.JLabel lblFondoVidas;
     private javax.swing.JLabel lblNivel;
     private javax.swing.JLabel lblOperacion;
     private javax.swing.JLabel lblPanel;
