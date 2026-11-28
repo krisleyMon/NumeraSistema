@@ -38,7 +38,7 @@ public class GUI_TiendaDeVidas extends javax.swing.JFrame {
     /*El <html>, es algo que no se vio en clases, pero es muy útil ya que no lanza todo en el mismo lugar,
     es decir no se desborda sino que pasa a la sieguiente línea*/
     public void mostrarMensaje(String mensaje){
-        lblInformacion.setText("<html>Detalles de compra: \n" + mensaje + ".<html>");
+        lblInformacion.setText("<html>" + mensaje + ".<html>");
     }//Fin metodo
     
     
@@ -74,7 +74,7 @@ public class GUI_TiendaDeVidas extends javax.swing.JFrame {
         pnlBack.add(btnComprar, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 110, -1, -1));
 
         lblInformacion.setFont(new java.awt.Font("Segoe UI Black", 0, 18)); // NOI18N
-        pnlBack.add(lblInformacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 200, 310, 100));
+        pnlBack.add(lblInformacion, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 190, 310, 100));
 
         lblTiendaDeVidas.setFont(new java.awt.Font("Segoe UI Black", 0, 24)); // NOI18N
         lblTiendaDeVidas.setForeground(new java.awt.Color(255, 255, 255));

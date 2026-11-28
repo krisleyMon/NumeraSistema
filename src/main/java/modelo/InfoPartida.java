@@ -12,7 +12,7 @@ import java.util.ArrayList;
  */
 public class InfoPartida {
 
- private ArrayList<String> informacion = new ArrayList<>();
+    private ArrayList<String> informacion = new ArrayList<>();
 
     public InfoPartida(Jugador jugador) {
 
@@ -21,26 +21,21 @@ public class InfoPartida {
     }
 
     // Carga la información de los tres niveles
-
     private void cargarInformacion(Jugador jugador) {
 
         informacion.add("¡PARTIDA FINALIZADA NIVEL1!"
-
-                + "\nRacha de respuestas correctas:"+jugador.getRacha()
-                +"\nTotal Puntos:"+jugador.getPuntos()
-                +"\n Total de vidas de partida:"+jugador.getVidas()
+                + "\nRacha de respuestas correctas: " + jugador.getRacha()
+                + "\nTotal Puntos: " + jugador.getPuntos()
+                + "\n Total de vidas de partida: " + jugador.getVidas()
         );
-                
-        
+
     }
 
     // Devuelve la información según el nivel
-
     public String obtenerInformacion(int posicion) {
 
-        return informacion.get(posicion);   
-    
-    
-    }  
-    
+        return informacion.get(posicion);
+
+    }
+
 }
