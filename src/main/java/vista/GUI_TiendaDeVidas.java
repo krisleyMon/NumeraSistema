@@ -54,7 +54,8 @@ public class GUI_TiendaDeVidas extends javax.swing.JFrame {
         lblTiendaDeVidas = new javax.swing.JLabel();
         lblPuntos = new javax.swing.JLabel();
         lblNivel = new javax.swing.JLabel();
-        jLabel1 = new javax.swing.JLabel();
+        lblCadaVidaCuesta = new javax.swing.JLabel();
+        lblDeseasComprar = new javax.swing.JLabel();
         lblFondoInstruciones1 = new javax.swing.JLabel();
         btnVolver = new javax.swing.JButton();
         lblFondo = new javax.swing.JLabel();
@@ -87,9 +88,13 @@ public class GUI_TiendaDeVidas extends javax.swing.JFrame {
         lblNivel.setText("Nivel");
         pnlBack.add(lblNivel, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 10, -1, -1));
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI Black", 0, 18)); // NOI18N
-        jLabel1.setText("¿Deseas comprar una vida?");
-        pnlBack.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 80, -1, -1));
+        lblCadaVidaCuesta.setFont(new java.awt.Font("Segoe UI Light", 1, 18)); // NOI18N
+        lblCadaVidaCuesta.setText("Cada vida cuesta 20 puntos");
+        pnlBack.add(lblCadaVidaCuesta, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 90, -1, -1));
+
+        lblDeseasComprar.setFont(new java.awt.Font("Segoe UI Black", 0, 18)); // NOI18N
+        lblDeseasComprar.setText("¿Deseas comprar una vida?");
+        pnlBack.add(lblDeseasComprar, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 60, -1, -1));
 
         lblFondoInstruciones1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Expli.png"))); // NOI18N
         pnlBack.add(lblFondoInstruciones1, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 0, 440, 330));
@@ -134,7 +139,8 @@ public class GUI_TiendaDeVidas extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnComprar;
     private javax.swing.JButton btnVolver;
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel lblCadaVidaCuesta;
+    private javax.swing.JLabel lblDeseasComprar;
     private javax.swing.JLabel lblFondo;
     private javax.swing.JLabel lblFondoInstruciones;
     private javax.swing.JLabel lblFondoInstruciones1;
