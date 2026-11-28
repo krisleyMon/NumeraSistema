@@ -111,12 +111,14 @@ public class GUI_Juego extends javax.swing.JFrame {
         btnSiguiente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/SiguienteOff.png"))); // NOI18N
         btnSiguiente.setBorderPainted(false);
         btnSiguiente.setContentAreaFilled(false);
+        btnSiguiente.setFocusPainted(false);
         btnSiguiente.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/images/siguienteOn.png"))); // NOI18N
         pnlBack.add(btnSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 150, 90, 80));
 
         btnAnterior.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/AnteriorOff (2).png"))); // NOI18N
         btnAnterior.setBorderPainted(false);
         btnAnterior.setContentAreaFilled(false);
+        btnAnterior.setFocusPainted(false);
         btnAnterior.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/images/anteriorOn (2).png"))); // NOI18N
         btnAnterior.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -159,7 +161,9 @@ public class GUI_Juego extends javax.swing.JFrame {
         pnlBack.add(lblNivel, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 10, -1, -1));
 
         btnTiendaDeVidas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/botonTiendaVidas.png"))); // NOI18N
+        btnTiendaDeVidas.setBorderPainted(false);
         btnTiendaDeVidas.setContentAreaFilled(false);
+        btnTiendaDeVidas.setFocusPainted(false);
         btnTiendaDeVidas.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnTiendaDeVidasActionPerformed(evt);
@@ -192,6 +196,7 @@ public class GUI_Juego extends javax.swing.JFrame {
         btnVolverMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Menu.png"))); // NOI18N
         btnVolverMenu.setBorderPainted(false);
         btnVolverMenu.setContentAreaFilled(false);
+        btnVolverMenu.setFocusPainted(false);
         btnVolverMenu.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/images/MenuOff.png"))); // NOI18N
         btnVolverMenu.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {

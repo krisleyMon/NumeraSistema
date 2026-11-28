@@ -66,7 +66,9 @@ public class GUI_TiendaDeVidas extends javax.swing.JFrame {
         pnlBack.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         btnComprar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Botón rosa brillante “Comprar”.png"))); // NOI18N
+        btnComprar.setBorderPainted(false);
         btnComprar.setContentAreaFilled(false);
+        btnComprar.setFocusPainted(false);
         btnComprar.addActionListener(this::btnComprarActionPerformed);
         pnlBack.add(btnComprar, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 110, -1, -1));
 
@@ -95,6 +97,7 @@ public class GUI_TiendaDeVidas extends javax.swing.JFrame {
         btnVolver.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/BackOn.png"))); // NOI18N
         btnVolver.setBorderPainted(false);
         btnVolver.setContentAreaFilled(false);
+        btnVolver.setFocusPainted(false);
         btnVolver.setMaximumSize(new java.awt.Dimension(29, 29));
         btnVolver.setMinimumSize(new java.awt.Dimension(29, 29));
         btnVolver.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/images/BackOff.png"))); // NOI18N

@@ -49,6 +49,7 @@ public class GUI_Resultados extends javax.swing.JFrame {
     private void initComponents() {
 
         Pln_Resultados = new javax.swing.JPanel();
+        lblResultados = new javax.swing.JLabel();
         lblResultadosPartida = new javax.swing.JLabel();
         lbl_ResultadosNivel = new javax.swing.JLabel();
         btn_volverMenu = new javax.swing.JButton();
@@ -59,9 +60,14 @@ public class GUI_Resultados extends javax.swing.JFrame {
         Pln_Resultados.setOpaque(false);
         Pln_Resultados.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblResultadosPartida.setFont(new java.awt.Font("Showcard Gothic", 0, 18)); // NOI18N
+        lblResultados.setFont(new java.awt.Font("Segoe UI Black", 0, 24)); // NOI18N
+        lblResultados.setForeground(new java.awt.Color(255, 255, 255));
+        lblResultados.setText("RESULTADOS");
+        Pln_Resultados.add(lblResultados, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 10, -1, 40));
+
+        lblResultadosPartida.setFont(new java.awt.Font("Segoe UI Black", 0, 18)); // NOI18N
         lblResultadosPartida.setText("jLabel1");
-        Pln_Resultados.add(lblResultadosPartida, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 0, 390, 380));
+        Pln_Resultados.add(lblResultadosPartida, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 0, 390, 380));
 
         lbl_ResultadosNivel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Expli.png"))); // NOI18N
         Pln_Resultados.add(lbl_ResultadosNivel, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 10, 430, 330));
@@ -69,6 +75,7 @@ public class GUI_Resultados extends javax.swing.JFrame {
         btn_volverMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Menu.png"))); // NOI18N
         btn_volverMenu.setBorderPainted(false);
         btn_volverMenu.setContentAreaFilled(false);
+        btn_volverMenu.setFocusPainted(false);
         btn_volverMenu.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/images/MenuOff.png"))); // NOI18N
         btn_volverMenu.addActionListener(this::btn_volverMenuActionPerformed);
         Pln_Resultados.add(btn_volverMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 340, -1, -1));
@@ -102,6 +109,7 @@ public class GUI_Resultados extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel Pln_Resultados;
     private javax.swing.JButton btn_volverMenu;
+    private javax.swing.JLabel lblResultados;
     private javax.swing.JLabel lblResultadosPartida;
     private javax.swing.JLabel lbl_ResultadosNivel;
     private javax.swing.JLabel lbl_fondo;
