@@ -10,31 +10,33 @@ import java.awt.event.ActionListener;
 import modelo.InfoPartida;
 import modelo.Jugador;
 import modelo.NivelInformacion;
-import vista.GUI_Portada;
+import vista.GUI_Piramide;
 import vista.GUI_Resultados;
 
 /**
  *
  * @author krisl
  */
-public class  ControladorInfoNivel implements ActionListener {
+public class ControladorInfoNivel implements ActionListener {
 
-    
     private GUI_Resultados vistaResultados;
     private InfoPartida info;
-    private GUI_Portada portada;
+    private GUI_Piramide piramide;
 
-    public ControladorInfoNivel(GUI_Resultados vistaResultados, InfoPartida info, GUI_Portada portada) {
+    public ControladorInfoNivel(GUI_Resultados vistaResultados, InfoPartida info, GUI_Piramide piramide) {
         this.vistaResultados = vistaResultados;
         this.info = info;
-        this.portada = portada;
-       
+        this.piramide = piramide;
+
         vistaResultados.addButtonListener(this);
-       
-       mostrarResultados();
-   
+        mostrarResultados();
     }
-   
+
+    public void volverMenu() {
+        vistaResultados.dispose();
+        piramide.setLocationRelativeTo(null);
+        piramide.setVisible(true);
+    }
    
    
   public void mostrarResultados() {
@@ -56,12 +58,4 @@ public class  ControladorInfoNivel implements ActionListener {
         }
 
    
-    public void volverMenu() {
-        
-       vistaResultados.dispose();
-       portada.setVisible(true);
-        
-
-    }
-
 }
