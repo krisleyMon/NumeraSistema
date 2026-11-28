@@ -88,7 +88,7 @@ public class GUI_Instrucciones extends javax.swing.JFrame {
                 btnVolverActionPerformed(evt);
             }
         });
-        pnlBack.add(btnVolver, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 320, 170, 80));
+        pnlBack.add(btnVolver, new org.netbeans.lib.awtextra.AbsoluteConstraints(420, 330, 160, 60));
 
         lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/fondo0.png"))); // NOI18N
         lblFondo.setText("jLabel1");

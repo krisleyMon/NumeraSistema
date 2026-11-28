@@ -17,6 +17,10 @@ public class Piramide {
 
     public Piramide() {
         cargarNiveles();
+        
+        if (!niveles.isEmpty()) {
+            niveles.get(0).desbloquear();
+        }
     }
 
     //Esto ya carga los niveles, es mejor hacerlo en piramide
@@ -36,6 +40,14 @@ public class Piramide {
         return niveles.size();
     }//Fin metodo
 
+    // Nuevo: consulta si el nivel (1, 2 o 3) está desbloqueado
+   public boolean estaDesbloqueado(int numero) {
+        if (numero < 1 || numero > niveles.size()) {
+            return false;
+        }
+        return niveles.get(numero - 1).isDesbloqueado();
+    }
+
     //Esto llama al completado(), cuando el jugador termina un nivel
     public void completarNivel(int numero) {
         niveles.get(numero - 1).completado();
@@ -45,6 +57,4 @@ public class Piramide {
             niveles.get(numero).desbloquear();
         }//Fin if
     }//Fin metodo
-
-    //Falta la parte de desbloquear o va en otro lado?
 }//Fin de la clase

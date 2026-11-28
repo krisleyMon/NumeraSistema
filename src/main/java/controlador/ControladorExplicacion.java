@@ -10,7 +10,8 @@ import java.awt.event.ActionListener;
 import modelo.PaginasExplicativas;
 import vista.GUI_Explicacion;
 import vista.GUI_Juego;
-import vista.GUI_Portada;
+import vista.GUI_Piramide;
+
 
 /**
  *
@@ -18,20 +19,19 @@ import vista.GUI_Portada;
  */
 public class ControladorExplicacion implements ActionListener{
     
-     private GUI_Explicacion vistaExpli;
-    private GUI_Portada vista;
+    private GUI_Explicacion vistaExpli;
+    private GUI_Piramide vistaPiramide;
     private PaginasExplicativas modelo;
-    
+
     private int paginaActual = 0;
-    
-    
-     public ControladorExplicacion(GUI_Explicacion vistaExpli, GUI_Portada vista) {
+
+    public ControladorExplicacion(GUI_Explicacion vistaExpli, GUI_Piramide vistaPiramide) {
         this.vistaExpli = vistaExpli;
-        this.vista = vista;
+        this.vistaPiramide = vistaPiramide;
 
         modelo = new PaginasExplicativas();
         vistaExpli.addButtonListener(this);
-        
+
         mostrarPagina();
     }
 
@@ -40,7 +40,7 @@ public class ControladorExplicacion implements ActionListener{
          String op = e.getActionCommand();
         switch (op) {
             case "VOLVER":
-                volverMenu();
+                volverPiramide();
                 break;
             case "JUGAR":
                 abrirJuego();
@@ -91,20 +91,18 @@ public class ControladorExplicacion implements ActionListener{
         }
     }
 
-       public void volverMenu() {
-        
+    public void volverPiramide() {
         vistaExpli.dispose();
-        vista.setVisible(true);
-
+        vistaPiramide.setLocationRelativeTo(null);
+        vistaPiramide.setVisible(true);
     }
-    
- public void abrirJuego(){
-    GUI_Juego vistaJuego =new  GUI_Juego(); 
-    ControladorJuego controlador = new ControladorJuego(vistaJuego, vista); 
-     
-   vistaExpli.setVisible(false);
-   vistaJuego.setLocationRelativeTo(null);
-   vistaJuego.setVisible(true);
- }    
-   
+
+   public void abrirJuego() {
+        GUI_Juego vistaJuego = new GUI_Juego();
+        ControladorJuego controladorJuego = new ControladorJuego(vistaJuego, vistaPiramide);
+
+        vistaExpli.setVisible(false);
+        vistaJuego.setLocationRelativeTo(null);
+        vistaJuego.setVisible(true);
+    }
 }

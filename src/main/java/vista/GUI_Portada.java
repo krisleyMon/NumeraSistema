@@ -67,7 +67,7 @@ public class GUI_Portada extends javax.swing.JFrame {
         });
         pnlBack.add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 340, 120, 50));
 
-        btnInicio.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/jugarOff0.png"))); // NOI18N
+        btnInicio.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/EmpeOff.png"))); // NOI18N
         btnInicio.setBorderPainted(false);
         btnInicio.setContentAreaFilled(false);
         btnInicio.setFocusPainted(false);
@@ -77,7 +77,7 @@ public class GUI_Portada extends javax.swing.JFrame {
                 btnInicioActionPerformed(evt);
             }
         });
-        pnlBack.add(btnInicio, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 200, -1, 140));
+        pnlBack.add(btnInicio, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 220, -1, 160));
 
         btnInstrucciones.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Como.png"))); // NOI18N
         btnInstrucciones.setBorderPainted(false);

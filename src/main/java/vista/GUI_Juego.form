@@ -265,13 +265,13 @@
         <Component class="javax.swing.JButton" name="btnVolverMenu">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/images/Menu.png"/>
+              <Image iconType="3" name="/images/PiraOff.png"/>
             </Property>
             <Property name="borderPainted" type="boolean" value="false"/>
             <Property name="contentAreaFilled" type="boolean" value="false"/>
             <Property name="focusPainted" type="boolean" value="false"/>
             <Property name="pressedIcon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/images/MenuOff.png"/>
+              <Image iconType="3" name="/images/PiraOn.png"/>
             </Property>
           </Properties>
           <Events>
@@ -279,7 +279,7 @@
           </Events>
           <Constraints>
             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-              <AbsoluteConstraints x="0" y="340" width="-1" height="60"/>
+              <AbsoluteConstraints x="0" y="330" width="-1" height="60"/>
             </Constraint>
           </Constraints>
         </Component>

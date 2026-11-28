@@ -25,7 +25,7 @@ public class GUI_Juego extends javax.swing.JFrame {
     }
     
     public void addButtonListener(ActionListener listener){ 
-        btnVolverMenu.setActionCommand("MENU");
+        btnVolverMenu.setActionCommand("VOLVER");
         btnAnterior.setActionCommand("ANTERIOR");
         btnSiguiente.setActionCommand("SIGUIENTE");
         btnTiendaDeVidas.setActionCommand("TIENDA");
@@ -193,7 +193,7 @@ public class GUI_Juego extends javax.swing.JFrame {
         lblPregunta.setText("Selecciona la respuesta correcta:");
         pnlBack.add(lblPregunta, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 100, 270, 30));
 
-        btnVolverMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Menu.png"))); // NOI18N
+        btnVolverMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/PiraOff.png"))); // NOI18N
         btnVolverMenu.setBorderPainted(false);
         btnVolverMenu.setContentAreaFilled(false);
         btnVolverMenu.setFocusPainted(false);
@@ -203,7 +203,7 @@ public class GUI_Juego extends javax.swing.JFrame {
                 btnVolverMenuActionPerformed(evt);
             }
         });
-        pnlBack.add(btnVolverMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 340, -1, 60));
+        pnlBack.add(btnVolverMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 330, -1, 60));
 
         lblPanel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Panelito.png"))); // NOI18N
         pnlBack.add(lblPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 40, -1, -1));
