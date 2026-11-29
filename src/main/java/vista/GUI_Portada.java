@@ -53,35 +53,39 @@ public class GUI_Portada extends javax.swing.JFrame {
 
         lblNumera.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logito.png"))); // NOI18N
         lblNumera.setAlignmentY(0.8F);
-        pnlBack.add(lblNumera, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 30, 390, 200));
+        pnlBack.add(lblNumera, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 0, 390, 200));
 
         btnSalir.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/salirOff0.png"))); // NOI18N
         btnSalir.setBorderPainted(false);
         btnSalir.setContentAreaFilled(false);
+        btnSalir.setFocusPainted(false);
         btnSalir.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/images/SalirOn.png"))); // NOI18N
         btnSalir.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnSalirActionPerformed(evt);
             }
         });
-        pnlBack.add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 320, 120, 50));
+        pnlBack.add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 340, 120, 50));
 
         btnInicio.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/EmpeOff.png"))); // NOI18N
         btnInicio.setBorderPainted(false);
         btnInicio.setContentAreaFilled(false);
+        btnInicio.setFocusPainted(false);
         btnInicio.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/images/EmpeOn.png"))); // NOI18N
         btnInicio.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnInicioActionPerformed(evt);
             }
         });
+        pnlBack.add(btnInicio, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 200, -1, 160));
         pnlBack.add(btnInicio, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 220, -1, 160));
 
         btnInstrucciones.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Como.png"))); // NOI18N
         btnInstrucciones.setBorderPainted(false);
         btnInstrucciones.setContentAreaFilled(false);
+        btnInstrucciones.setFocusPainted(false);
         btnInstrucciones.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/images/ComoOn.png"))); // NOI18N
-        pnlBack.add(btnInstrucciones, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 210, -1, 100));
+        pnlBack.add(btnInstrucciones, new org.netbeans.lib.awtextra.AbsoluteConstraints(330, 230, -1, 100));
 
         lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/fondo0.png"))); // NOI18N
         lblFondo.setAlignmentY(0.0F);
