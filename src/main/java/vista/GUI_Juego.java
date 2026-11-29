@@ -4,7 +4,6 @@
  */
 package vista;
 
-import controlador.ReproductorDeSonidos;
 import java.awt.event.ActionListener;
 
 /**
@@ -21,7 +20,6 @@ public class GUI_Juego extends javax.swing.JFrame {
     public GUI_Juego() { 
         initComponents();
         configurarPaneles();
-    ReproductorDeSonidos.reproductorMusica("Ambientacion.mp3.mpeg");
     }
     
     public void addButtonListener(ActionListener listener){ 
@@ -55,16 +53,7 @@ public class GUI_Juego extends javax.swing.JFrame {
     public void habilitarRespuestas(boolean habilitar) {
         panelMulti.habilitarOpciones(habilitar);
     }
-  //Cambia el color de la opcion selecionada 
-    public void cambioColor(int opcion,boolean correcta){
-      //Envia la informacion al panel  
-       panelMulti.CambiarColor(opcion, correcta);  
-    }
-    
-    //Restaurar los colores 
-    public void restaurarColores(){
-        panelMulti.restaurarColor();
-    }
+  
      
     public void mostrarPregunta(String pregunta){
         lblOperacion.setText(pregunta);

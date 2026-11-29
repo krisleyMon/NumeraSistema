@@ -119,45 +119,7 @@ public String obtenerRespuesta(int opcion) {
     }
 }
 
-public void CambiarColor(int opcion,boolean correcta){
- //Guarda el color que se va utilizar 
-    java.awt.Color color;
-  
- if(correcta){
-   //Si la respuesta es correcta se vuelev verde   
- color = java.awt.Color.GREEN;
- 
- }else{
-  //si es incorrecta roja 
-     color = java.awt.Color.RED;
- }
- //Identifica el boton selecinado por el jugador 
- switch(opcion){
-     
-     case 1:
-        btnOp1.setBackground(color);
-         break;
-     case 2:
-        btnOp2.setBackground(color);
-         break;
-     case 3:
-        btnOp3.setBackground(color);
-         break;
-     
-     case 4:
-        btnOp4.setBackground(color);
-         break;  
-     
- }
 
-}
-//Volver a los botones a la normalidad 
-public void restaurarColor(){
- btnOp1.setBackground(null);
- btnOp2.setBackground(null);   
- btnOp3.setBackground(null);  
- btnOp4.setBackground(null);
-}
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnOp1;
