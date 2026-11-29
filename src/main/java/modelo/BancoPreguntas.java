@@ -54,7 +54,7 @@ public class BancoPreguntas {
    String[] opciones34 ={"7","5","10","4"};
    String[] opciones35 ={"15","14","13","9"};
   
-   nivel[2][0] = new Nivel3(opciones21,"27","Cuanto es 15+12 ?");
+   nivel[2][0] = new Nivel3(opciones21,"27","Cuanto es 15+12?");
    nivel[2][1] = new Nivel3(opciones22,"3","Cuanto es 20-14?");
    nivel[2][2] = new Nivel3(opciones23,"24","Cuanto es 6x4?");
    nivel[2][3] = new Nivel3(opciones24,"2","Cuanto es 12/3?");

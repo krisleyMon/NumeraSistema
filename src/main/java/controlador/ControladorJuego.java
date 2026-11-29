@@ -12,10 +12,10 @@ import modelo.Nivel1;
 import modelo.Niveles;
 import modelo.Piramide;
 import vista.GUI_Juego;
-import vista.GUI_Portada;
 import controlador.ReproductorDeSonidos;
 
 import modelo.InfoPartida;
+import vista.GUI_Piramide;
 import vista.GUI_Resultados;
 
 /**
@@ -25,7 +25,7 @@ import vista.GUI_Resultados;
 public class ControladorJuego implements ActionListener {
 
     private GUI_Juego vistaJuego;
-    private GUI_Portada vista;
+    private GUI_Piramide vistaPiramide;
     private BancoPreguntas banco;
     private Niveles preguntaActual;
     private Piramide piramide;
@@ -34,9 +34,9 @@ public class ControladorJuego implements ActionListener {
     private int numeroPregunta = 0; //0 es igual al apregunta número 1
     private boolean preguntaRespondida = false; //Esto para que cada pregunta inicie en falsa
 
-    public ControladorJuego(GUI_Juego vistaJuego, GUI_Portada vista) {
+    public ControladorJuego(GUI_Juego vistaJuego, GUI_Piramide vistaPiramide) {
         this.vistaJuego = vistaJuego;
-        this.vista = vista;
+        this.vistaPiramide = vistaPiramide;
       ReproductorDeSonidos.reproductorMusica("Ambientacion.mp3.mpeg");
         banco = new BancoPreguntas();
         jugador = new Jugador("JUGADOR", 0, 3, 0, 1);
@@ -51,8 +51,8 @@ public class ControladorJuego implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         String op = e.getActionCommand();
         switch (op) {
-            case "MENU": //Menú
-                volverMenu();
+            case "VOLVER": //piramide
+                volverPiramide();
                 break;
             case "SIGUIENTE":
                 siguientePregunta();
@@ -77,10 +77,11 @@ public class ControladorJuego implements ActionListener {
         }//Fin switch
     }//Fin metodo
 
-    public void volverMenu() {
+    public void volverPiramide() {
       ReproductorDeSonidos.detenerMusica();
         vistaJuego.dispose();
-        vista.setVisible(true);
+        vistaPiramide.setLocationRelativeTo(null);
+        vistaPiramide.setVisible(true);
     }//Fin metodo
 
     private void responder(String respuesta) {
@@ -128,29 +129,30 @@ public class ControladorJuego implements ActionListener {
                 jugador.getPuntos(), jugador.getVidas(), jugador.getRacha());
     }//Fin metodo
 
-    public void mostrarResultados() {
+   public void mostrarResultados() {
+    GUI_Resultados vistaResultados = new GUI_Resultados();
+    InfoPartida info = new InfoPartida(jugador);
+    ControladorInfoNivel controlador = new ControladorInfoNivel(vistaResultados, info, vistaPiramide);
+    vistaJuego.dispose();
+    vistaResultados.setLocationRelativeTo(null);
+    vistaResultados.setVisible(true);
+}
+    
+    
+    
+    
+    private void siguientePregunta(){
+        if(!preguntaRespondida){
         GUI_Resultados vistaResultados = new GUI_Resultados();
         InfoPartida info = new InfoPartida(jugador);
-        ControladorInfoNivel controlador = new ControladorInfoNivel(vistaResultados, info, vista);
+        ControladorInfoNivel controlador = new ControladorInfoNivel(vistaResultados, info, vistaPiramide);
         ReproductorDeSonidos.detenerMusica();
         vistaJuego.dispose();
         vistaResultados.setLocationRelativeTo(null);
         vistaResultados.setVisible(true);
 
     }
-
-    private void siguientePregunta() {
-        if (!preguntaRespondida) {
-            return;
-        }//Fin if
-        if (numeroPregunta < preguntaActual.getCantidadEjercicios() - 1) {
-            numeroPregunta++;
-            cargarPregunta();
-        } else {
-            mostrarResultados();
-        }
-
-    }//Fin metodo
+    }
 
     public void PreguntaAnterior() {
         if (numeroPregunta > 0) {
@@ -172,8 +174,6 @@ public class ControladorJuego implements ActionListener {
         jugador.agregarvida(); //Esto es para su vida extra
 
         //Debemos elegir si es joptionPane o vista *****
-        volverMenu();
-
     }//Fin metodo
 
 }//Fin de la clase

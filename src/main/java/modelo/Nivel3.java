@@ -27,7 +27,7 @@ public class Nivel3 extends Niveles {
 
     public Nivel3() {
         super(1, 5, "");
-        desbloquear(); //Esto nos funciona para que el nivel1, salga desbloqueado desde el inicio
+        
     }
 
     public String[] getOpciones(){

@@ -6,9 +6,8 @@ package controlador;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import vista.GUI_Explicacion;
 import vista.GUI_Instrucciones;
-import vista.GUI_Juego;
+import vista.GUI_Piramide;
 import vista.GUI_Portada;
 
 /**
@@ -56,12 +55,12 @@ public class ControladorPortada implements ActionListener{
  }   
  
  public void abrirPiramide(){
-    GUI_Explicacion vistaExpli =new  GUI_Explicacion(); 
-    ControladorExplicacion controlador = new ControladorExplicacion(vistaExpli, vista); 
+    GUI_Piramide vistaPiramide =new  GUI_Piramide(); 
+    ControladorPiramide controlador = new ControladorPiramide(vistaPiramide, vista); 
      
    vista.setVisible(false);
-   vistaExpli.setLocationRelativeTo(null);
-   vistaExpli.setVisible(true);
+   vistaPiramide.setLocationRelativeTo(null);
+   vistaPiramide.setVisible(true);
  }   
- 
+
 }

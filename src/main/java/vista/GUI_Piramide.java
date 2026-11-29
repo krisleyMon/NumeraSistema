@@ -18,7 +18,29 @@ public class GUI_Piramide extends javax.swing.JFrame {
     public GUI_Piramide() {
         initComponents();
     }
+    public void addButtonListener(java.awt.event.ActionListener listener) {
+    btnNivel1.setActionCommand("NIVEL1");
+    btnNivel2.setActionCommand("NIVEL2");
+    btnNivel3.setActionCommand("NIVEL3");
+    btnVolver.setActionCommand("VOLVER");
 
+    btnNivel1.addActionListener(listener);
+    btnNivel2.addActionListener(listener);
+    btnNivel3.addActionListener(listener);
+    btnVolver.addActionListener(listener);
+}
+    
+  public void actualizarEstadoNiveles(boolean nivel1Desbloqueado, boolean nivel2Desbloqueado, boolean nivel3Desbloqueado) {
+    btnNivel1.setEnabled(nivel1Desbloqueado);
+    
+
+    btnNivel2.setEnabled(nivel2Desbloqueado);
+   
+
+    btnNivel3.setEnabled(nivel3Desbloqueado);
+    
+}
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -28,21 +50,67 @@ public class GUI_Piramide extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        pnlBack = new javax.swing.JPanel();
+        btnNivel1 = new javax.swing.JButton();
+        btnNivel2 = new javax.swing.JButton();
+        btnNivel3 = new javax.swing.JButton();
+        lblPiramide = new javax.swing.JLabel();
+        btnVolver = new javax.swing.JButton();
+        lblFondo = new javax.swing.JLabel();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        pnlBack.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        btnNivel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Nivel1.png"))); // NOI18N
+        btnNivel1.setBorderPainted(false);
+        btnNivel1.setContentAreaFilled(false);
+        pnlBack.add(btnNivel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 200, 70, 60));
+
+        btnNivel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Nivel2.png"))); // NOI18N
+        btnNivel2.setBorderPainted(false);
+        btnNivel2.setContentAreaFilled(false);
+        pnlBack.add(btnNivel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 200, 60, 60));
+
+        btnNivel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Nivel3.png"))); // NOI18N
+        btnNivel3.setBorderPainted(false);
+        btnNivel3.setContentAreaFilled(false);
+        btnNivel3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnNivel3ActionPerformed(evt);
+            }
+        });
+        pnlBack.add(btnNivel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 110, 60, 60));
+
+        lblPiramide.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Piramide.png"))); // NOI18N
+        pnlBack.add(lblPiramide, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 40, 440, 290));
+
+        btnVolver.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/BackOn.png"))); // NOI18N
+        btnVolver.setBorderPainted(false);
+        btnVolver.setContentAreaFilled(false);
+        btnVolver.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/images/BackOff.png"))); // NOI18N
+        pnlBack.add(btnVolver, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 330, -1, 60));
+
+        lblFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/fondo0.png"))); // NOI18N
+        pnlBack.add(lblFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 600, 400));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(pnlBack, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addComponent(pnlBack, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnNivel3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNivel3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnNivel3ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -50,5 +118,12 @@ public class GUI_Piramide extends javax.swing.JFrame {
    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnNivel1;
+    private javax.swing.JButton btnNivel2;
+    private javax.swing.JButton btnNivel3;
+    private javax.swing.JButton btnVolver;
+    private javax.swing.JLabel lblFondo;
+    private javax.swing.JLabel lblPiramide;
+    private javax.swing.JPanel pnlBack;
     // End of variables declaration//GEN-END:variables
 }
