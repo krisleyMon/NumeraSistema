@@ -83,15 +83,17 @@ public class GUI_TiendaDeVidas extends javax.swing.JFrame {
 
         lblPuntos.setBackground(new java.awt.Color(255, 255, 51));
         lblPuntos.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
+        lblPuntos.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblPuntos.setText(" Puntos ");
         lblPuntos.setOpaque(true);
         pnlBack.add(lblPuntos, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 90, -1));
 
         lblNivel.setBackground(new java.awt.Color(204, 102, 255));
         lblNivel.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
+        lblNivel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblNivel.setText("Nivel");
         lblNivel.setOpaque(true);
-        pnlBack.add(lblNivel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 360, -1, -1));
+        pnlBack.add(lblNivel, new org.netbeans.lib.awtextra.AbsoluteConstraints(490, 10, 80, -1));
 
         lblCadaVidaCuesta.setFont(new java.awt.Font("Segoe UI Light", 1, 18)); // NOI18N
         lblCadaVidaCuesta.setText("Cada vida cuesta 20 puntos");
