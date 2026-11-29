@@ -4,7 +4,6 @@
  */
 package vista;
 
-import controlador.ReproductorDeSonidos;
 import java.awt.event.ActionListener;
 
 /**
@@ -21,7 +20,6 @@ public class GUI_Juego extends javax.swing.JFrame {
     public GUI_Juego() { 
         initComponents();
         configurarPaneles();
-    ReproductorDeSonidos.reproductorMusica("Ambientacion.mp3.mpeg");
     }
     
     public void addButtonListener(ActionListener listener){ 
@@ -57,16 +55,7 @@ public class GUI_Juego extends javax.swing.JFrame {
     public void habilitarRespuestas(boolean habilitar) {
         panelMulti.habilitarOpciones(habilitar);
     }
-  //Cambia el color de la opcion selecionada 
-    public void cambioColor(int opcion,boolean correcta){
-      //Envia la informacion al panel  
-       panelMulti.CambiarColor(opcion, correcta);  
-    }
-    
-    //Restaurar los colores 
-    public void restaurarColores(){
-        panelMulti.restaurarColor();
-    }
+  
      
     public void mostrarPregunta(String pregunta){
         lblOperacion.setText(pregunta);
@@ -140,27 +129,31 @@ public class GUI_Juego extends javax.swing.JFrame {
 
         lblVidas.setBackground(new java.awt.Color(255, 102, 204));
         lblVidas.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
+        lblVidas.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblVidas.setText("Vida");
         lblVidas.setOpaque(true);
-        pnlBack.add(lblVidas, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 10, 70, 20));
+        pnlBack.add(lblVidas, new org.netbeans.lib.awtextra.AbsoluteConstraints(510, 10, 70, 20));
 
         lblRacha.setBackground(new java.awt.Color(255, 204, 51));
         lblRacha.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
+        lblRacha.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblRacha.setText(" Racha");
         lblRacha.setOpaque(true);
-        pnlBack.add(lblRacha, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 10, 80, 20));
+        pnlBack.add(lblRacha, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 10, 90, 20));
 
         lblPuntos.setBackground(new java.awt.Color(255, 255, 102));
         lblPuntos.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
+        lblPuntos.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblPuntos.setText(" Puntos");
         lblPuntos.setOpaque(true);
-        pnlBack.add(lblPuntos, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 10, 80, 20));
+        pnlBack.add(lblPuntos, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 10, 100, 20));
 
         lblNivel.setBackground(new java.awt.Color(204, 0, 255));
         lblNivel.setFont(new java.awt.Font("Segoe UI Black", 1, 14)); // NOI18N
+        lblNivel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblNivel.setText("Nivel");
         lblNivel.setOpaque(true);
-        pnlBack.add(lblNivel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, -1, -1));
+        pnlBack.add(lblNivel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 10, 190, -1));
 
         btnTiendaDeVidas.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/botonTiendaVidas.png"))); // NOI18N
         btnTiendaDeVidas.setBorderPainted(false);
