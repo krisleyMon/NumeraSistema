@@ -58,6 +58,7 @@ public class GUI_Instrucciones extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(600, 420));
+        setResizable(false);
 
         pnlBack.setPreferredSize(new java.awt.Dimension(640, 400));
         pnlBack.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());

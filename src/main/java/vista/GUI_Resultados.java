@@ -56,6 +56,7 @@ public class GUI_Resultados extends javax.swing.JFrame {
         lbl_fondo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setResizable(false);
 
         Pln_Resultados.setOpaque(false);
         Pln_Resultados.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
