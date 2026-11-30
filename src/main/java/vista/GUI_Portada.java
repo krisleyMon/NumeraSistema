@@ -25,11 +25,13 @@ public class GUI_Portada extends javax.swing.JFrame {
      btnInicio.setActionCommand("JUGAR");   
      btnSalir.setActionCommand("SALIR");
      btnInstrucciones.setActionCommand("COMO");
+     btnRegistrar.setActionCommand("REGISTRAR");
      
      //
      btnInicio.addActionListener(listener);
      btnSalir.addActionListener(listener);
      btnInstrucciones.addActionListener(listener);   
+     btnRegistrar.addActionListener(listener); 
     }
     /**
      * This method is called from within the constructor to initialize the form.
@@ -41,6 +43,7 @@ public class GUI_Portada extends javax.swing.JFrame {
     private void initComponents() {
 
         pnlBack = new javax.swing.JPanel();
+        btnRegistrar = new javax.swing.JButton();
         lblNumera = new javax.swing.JLabel();
         btnSalir = new javax.swing.JButton();
         btnInicio = new javax.swing.JButton();
@@ -50,6 +53,14 @@ public class GUI_Portada extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         pnlBack.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        btnRegistrar.setText("jButton1");
+        btnRegistrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRegistrarActionPerformed(evt);
+            }
+        });
+        pnlBack.add(btnRegistrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 340, -1, -1));
 
         lblNumera.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logito.png"))); // NOI18N
         lblNumera.setAlignmentY(0.8F);
@@ -112,6 +123,10 @@ public class GUI_Portada extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnInicioActionPerformed
 
+    private void btnRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnRegistrarActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -120,6 +135,7 @@ public class GUI_Portada extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnInicio;
     private javax.swing.JButton btnInstrucciones;
+    private javax.swing.JButton btnRegistrar;
     private javax.swing.JButton btnSalir;
     private javax.swing.JLabel lblFondo;
     private javax.swing.JLabel lblNumera;
