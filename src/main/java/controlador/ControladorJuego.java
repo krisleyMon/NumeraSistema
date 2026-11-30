@@ -96,11 +96,19 @@ public class ControladorJuego implements ActionListener {
 
     private void responder(String respuesta) {
 
+        
+       
+      
+        
         //Esto nos ayuda a evitar la misma pregunta
         if (preguntaRespondida || respuesta.isEmpty()) {
             return;
         }//Fin if
 
+       if (!jugador.tieneVidas()) {
+            return;
+        }//Fin if
+        
         preguntaRespondida = true;
         respondidas[numeroPregunta] = true;
         vistaJuego.habilitarRespuestas(false);
@@ -108,11 +116,17 @@ public class ControladorJuego implements ActionListener {
         if (preguntaActual.ValidarRespuesta(respuesta)) {
             ReproductorDeSonidos.reproducirSonidos("Correcto.mp3.mpeg");
             jugador.respuestaCorrecta(); //Falta vista o joptionpane
-
+           jugador.ContarRespuestaCorrecta();
         } else {
             ReproductorDeSonidos.reproducirSonidos("Perder.mp3.mpeg");
             jugador.respuestaIncorrecta(); //Falta vista o joptionpane
-            //Falta no comprendo del todo
+            jugador.ContarRespuestaIncorrecta();
+          
+            if(!jugador.tieneVidas()){
+                vistaJuego.habilitarRespuestas(false);
+            }
+
+          //Falta no comprendo del todo
         }//Fin else
 
         actualizarInformacion();
@@ -158,10 +172,15 @@ public class ControladorJuego implements ActionListener {
         vistaResultados.setVisible(true);
     }
 
-    private void siguientePregunta() {
+    public void siguientePregunta() {
+        if (!jugador.tieneVidas()) {
+            return;
+         }//Fin if
+        
         if (!preguntaRespondida) {
             return;
         }//Fin if
+        
         if (numeroPregunta < preguntaActual.getCantidadEjercicios() - 1) {
             numeroPregunta++;
             cargarPregunta();
@@ -179,8 +198,6 @@ public class ControladorJuego implements ActionListener {
 
 //Esto para cuando el jugador se queda sin vidas, se debe de reiniciar el nivel actual
     private void reiniciarNivel() {
-
-        jugador.reiniciarVidas();
         numeroPregunta = 0;
         respondidas = null;
         cargarPregunta();
@@ -188,8 +205,9 @@ public class ControladorJuego implements ActionListener {
     }//Fin metodo
 
     private void terminarNivel() {
+       jugador.reiniciarVidas();
         piramide.completarNivel(nivelActual + 1); //Desbloquea el siguiente nivel
-        jugador.agregarvida(); //Esto es para su vida extra
+       
 
     }//Fin metodo
 
