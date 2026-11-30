@@ -66,19 +66,19 @@ public class GUI_Resultados extends javax.swing.JFrame {
         Pln_Resultados.add(lblResultados, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 10, -1, 40));
 
         lblResultadosPartida.setFont(new java.awt.Font("Segoe UI Black", 0, 18)); // NOI18N
-        lblResultadosPartida.setText("jLabel1");
-        Pln_Resultados.add(lblResultadosPartida, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 0, 390, 380));
+        lblResultadosPartida.setText("Resultados");
+        Pln_Resultados.add(lblResultadosPartida, new org.netbeans.lib.awtextra.AbsoluteConstraints(160, 0, 310, 380));
 
         lbl_ResultadosNivel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Expli.png"))); // NOI18N
         Pln_Resultados.add(lbl_ResultadosNivel, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 10, 430, 330));
 
-        btn_volverMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Menu.png"))); // NOI18N
+        btn_volverMenu.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/PiraOn.png"))); // NOI18N
         btn_volverMenu.setBorderPainted(false);
         btn_volverMenu.setContentAreaFilled(false);
         btn_volverMenu.setFocusPainted(false);
-        btn_volverMenu.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/images/MenuOff.png"))); // NOI18N
+        btn_volverMenu.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/images/PiraOff.png"))); // NOI18N
         btn_volverMenu.addActionListener(this::btn_volverMenuActionPerformed);
-        Pln_Resultados.add(btn_volverMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 340, -1, -1));
+        Pln_Resultados.add(btn_volverMenu, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 340, -1, -1));
 
         lbl_fondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/fondo0.png"))); // NOI18N
         lbl_fondo.setText("jLabel1");

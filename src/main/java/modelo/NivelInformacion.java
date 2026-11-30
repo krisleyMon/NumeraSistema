@@ -23,14 +23,14 @@ private ArrayList<String> conceptos = new ArrayList<>();
 private void cargarConceptos(){
     
   conceptos.add("¡Hola! Bienvenido a Numera."
-            +"\n1.Aquí vas a practicar sumas y restas \n multiplicaciones y deviciones."
-            + "\n2. Lee la operación que aparece en la pantalla."
-            + "\n3. Te diremos si acertaste y por qué."
-            + "\n4.VIDAS: empiezas con 3. Si te equivocas, pierdes 1."
-            + "\n5.PUNTOS: cada respuesta correcta te da 5 puntos."
-            + "\n6.RACHA: cuenta cuántas respuestas \ncorrectas llevas seguidas."
-            + "\n7.Si te equivocas, la racha vuelve a 0."
-            +"\n8.Si pierdes las 3 vidas, el nivel empieza de nuevo.");
+        + "\n1. Aquí practicarás sumas, restas, multiplicaciones \ny divisiones."
+        + "\n2. Lee la operación que aparece en la pantalla \ny elige tu respuesta."
+        + "\n3. Te diremos si acertaste y por qué."
+        + "\n4. VIDAS: empiezas con 3. \nSi te equivocas, pierdes una vida."
+        + "\n5. PUNTOS: cada respuesta correcta te da 5 puntos."
+        + "\n6. RACHA: cuenta cuántas respuestas correctas \nllevas seguidas."
+        + "\n7. Si te equivocas, la racha vuelve a 0."
+        + "\n8. Si pierdes las 3 vidas, el nivel empieza de nuevo.");
 }
 //devuelve los conceptos
 public String obtenerConceptos(int pocicion){

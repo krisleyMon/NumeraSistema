@@ -47,27 +47,20 @@ public class BancoPreguntas {
    nivel[1][4] = new Nivel2(opciones25,"8","Cuanto es 4x2?");
  //Fin del nivel 2
 
- //Nivel 2 
+ //Nivel 3 
    String[] opciones31 ={"27","9","25","15"};
    String[] opciones32 ={"5","6","9","3"};
    String[] opciones33 ={"9","25","24","16"};
    String[] opciones34 ={"7","5","10","4"};
    String[] opciones35 ={"15","14","13","9"};
   
-   nivel[2][0] = new Nivel3(opciones21,"27","Cuanto es 15+12?");
-   nivel[2][1] = new Nivel3(opciones22,"3","Cuanto es 20-14?");
-   nivel[2][2] = new Nivel3(opciones23,"24","Cuanto es 6x4?");
-   nivel[2][3] = new Nivel3(opciones24,"2","Cuanto es 12/3?");
-   nivel[2][4] = new Nivel3(opciones25,"14","Cuanto es 8+6?");
- //Fin del nivel 2
-
+   nivel[2][0] = new Nivel3(opciones31,"27","Cuanto es 15+12?");
+   nivel[2][1] = new Nivel3(opciones32,"6","Cuanto es 20-14?");
+   nivel[2][2] = new Nivel3(opciones33,"24","Cuanto es 6x4?");
+   nivel[2][3] = new Nivel3(opciones34,"4","Cuanto es 12/3?");
+   nivel[2][4] = new Nivel3(opciones35,"14","Cuanto es 8+6?");
+ //Fin del nivel 3
  
- 
- 
- 
- 
- 
-  
   }//Fin del metodo
     
 public  Niveles obtenerPreguntas(int nivelActual,int numero){

@@ -35,22 +35,22 @@ public class Registro {
     //Devuelve un mensaje según la edad que se registra
     public String mensajeMotivacional(){
         if ( edad <=12){
-            return "¡Bienvenido, repasemos y aprendamos juntos, " + nombre + "¡ Cada reto te hará más fuerte.";
+            return "¡Bienvenido, " + nombre + " repasemos y aprendamos juntos!";
         }else if (edad <= 18){
-            return "¡Bienvenido, " + nombre + "! Repasar es una gran forma de aprender.";
+            return "¡Bienvenido, " + nombre + "! Repasar te ayudar a crecer.";
         }else {
             return "¡Bienvenido, " + nombre + "! Nunca es tarde para aprender.";
         }//Fin else-if
     }//Fin metodo
     
     //Explica el porque una edad es no valida
-    public String mensajeEdadNoValida(){
+    public String mensajeEdadNoValida(int edad){
         
         if(edad < 5){
-            return "No puedes jugar si eres menor a 5 años, esta es una aplicación para practicar.";
+            return "No puedes jugar si eres menor a 5 años.";
             
         } else if (edad > 70){
-            return "Debes colocar tu edad, sino la sabes puedes preguntarle a tus padres";
+            return "Coloca tu edad, sino la sabes preguntale a tus padres.";
         }//Fin else-if
         return "";
     }//Fin metodo

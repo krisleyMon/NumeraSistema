@@ -6,9 +6,11 @@ package controlador;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import modelo.Registro;
 import vista.GUI_Instrucciones;
 import vista.GUI_Piramide;
 import vista.GUI_Portada;
+import vista.GUI_Registro;
 
 /**
  *
@@ -16,7 +18,8 @@ import vista.GUI_Portada;
  */
 public class ControladorPortada implements ActionListener{
     
-    private GUI_Portada vista=new GUI_Portada();
+    private GUI_Portada vista= new GUI_Portada();
+    private Registro registro = new Registro();
     
     public ControladorPortada(){
         
@@ -29,6 +32,9 @@ public class ControladorPortada implements ActionListener{
         switch(op){
             case "JUGAR":
                 abrirPiramide();
+               break; 
+               case "REGISTRAR":
+                abrirRegistro();
                break; 
             case "SALIR":
                 System.exit(0);
@@ -56,11 +62,21 @@ public class ControladorPortada implements ActionListener{
  
  public void abrirPiramide(){
     GUI_Piramide vistaPiramide =new  GUI_Piramide(); 
-    ControladorPiramide controlador = new ControladorPiramide(vistaPiramide, vista); 
+    ControladorPiramide controlador = new ControladorPiramide(vistaPiramide, vista, registro); 
      
    vista.setVisible(false);
    vistaPiramide.setLocationRelativeTo(null);
    vistaPiramide.setVisible(true);
  }   
 
-}
+ //Abre la vista de registro
+ public void abrirRegistro(){
+     GUI_Registro vistaRegistro = new GUI_Registro();
+     ControladorRegistro controladorRegistro = new ControladorRegistro(vistaRegistro, registro, vista);
+     
+     vista.setVisible(false);
+     vistaRegistro.setLocationRelativeTo(null);
+     vistaRegistro.setVisible(true);
+ }//Fin metodo
+ 
+}//Fin clase

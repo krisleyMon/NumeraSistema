@@ -31,13 +31,15 @@ public class PaginasExplicativas {
                     "<html><div align='center'>"
                     + "<b>¡Bienvenido al Nivel 2!</b><br>"
                     + "Aquí aprenderemos a multiplicar.<br>"
-                    + "Multiplicar es sumar un mismo número varias veces.<br>"
-                    + "Por ejemplo, 3 grupos de 2 manzanas:<br>"
+                    + "Multiplicar es sumar el mismo número varias veces.<br>"
+                    + "Por ejemplo, si tienes 3 grupos de 2 manzanas,<br>"
+                    + "tienes 6 manzanas en total.<br>"
                     + "<b>3 x 2 = 6</b><br>"
                     + "El signo (x) representa la multiplicación.<br>"
                     + "<b>¡Ahora estás listo para jugar!</b>"
                     + "</div></html>"
                 };
+
                 break;
 
             case 3:
@@ -47,10 +49,12 @@ public class PaginasExplicativas {
                 contenidos = new String[]{
                     "<html><div align='center'>"
                     + "<b>¡Bienvenido al Nivel 3!</b><br>"
-                    + "Aquí practicaremos operaciones combinadas y división.<br>"
+                    + "Aquí practicaremos las cuatro operaciones y la división.<br>"
                     + "Dividir es repartir una cantidad en partes iguales.<br>"
-                    + "Por ejemplo, 6 manzanas entre 2 amigos:<br>"
+                    + "Por ejemplo, si repartes 6 manzanas entre 2 amigos,<br>"
+                    + "cada uno recibe 3 manzanas.<br>"
                     + "<b>6 / 2 = 3</b><br>"
+                    + "El signo (/) representa la división.<br>"
                     + "<b>¡Demuestra todo lo que sabes!</b>"
                     + "</div></html>"
                 };
@@ -67,8 +71,8 @@ public class PaginasExplicativas {
                     "<html><div align='center'>"
                     + "<b>¡Bienvenido a NUMERA!</b><br>"
                     + "Aquí aprenderás matemáticas de forma fácil y divertida.<br>"
-                    + "¡Comencemos con nuestra primera operación!<br>"
-                    + "Sumar significa juntar o agregar cantidades para obtener un resultado.<br>"
+                    + "Empecemos con la primera operación: ¡LA SUMA!<br>"
+                    + "Sumar significa juntar cantidades para obtener un total.<br>"
                     + "Por ejemplo, si tienes 2 manzanas y recibes 3 más,<br>"
                     + "tendrás 5 manzanas en total.<br>"
                     + "<b>2 + 3 = 5</b><br>"
@@ -81,8 +85,8 @@ public class PaginasExplicativas {
                     + "Ahora conoceremos otra operación: ¡LA RESTA!<br>"
                     + "Restar significa quitar una cantidad de otra<br>"
                     + "para saber cuánto queda.<br>"
-                    + "Si tienes 5 manzanas y regalas 2,<br>"
-                    + "te quedarán solamente 3.<br>"
+                    + "Por ejemplo, si tienes 5 manzanas y regalas 2,<br>"
+                    + "te quedan 3 manzanas.<br>"
                     + "<b>5 - 2 = 3</b><br>"
                     + "El signo (-) representa la resta.<br>"
                     + "<b>¡Al restar, quitamos cantidades!</b><br>"

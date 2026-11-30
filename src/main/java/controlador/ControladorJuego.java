@@ -45,7 +45,9 @@ public class ControladorJuego implements ActionListener {
         ReproductorDeSonidos.reproductorMusica("Ambientacion.mp3.mpeg");
 
         banco = new BancoPreguntas();
-        jugador = new Jugador("JUGADOR", 0, 3, 0, 1);
+        jugador = piramide.getJugador();
+        jugador.ReiniciarContadorRespuestas();
+        jugador.cambiarNivelJugador(nivelActual +1);
 
         vistaJuego.addButtonListener(this);
         cargarPregunta();
