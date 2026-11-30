@@ -4,6 +4,8 @@
  */
 package modelo;
 
+import java.util.ArrayList;
+
 /**
  *
  * @author krisl
@@ -32,7 +34,15 @@ public class Jugador { //Falta comprar vida
     }
 
   
-    
+  private ArrayList<String> retroalimentacion = new ArrayList<>();
+
+public void agregarRetroalimentacion(String detalle) {
+    retroalimentacion.add(detalle);
+}
+
+public ArrayList<String> getRetroalimentacion() {
+    return retroalimentacion;
+}
 
 
 

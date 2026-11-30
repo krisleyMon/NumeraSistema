@@ -59,13 +59,12 @@ public class GUI_Portada extends javax.swing.JFrame {
         btnRegistrar.setContentAreaFilled(false);
         btnRegistrar.setFocusPainted(false);
         btnRegistrar.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnRegistroAmariloo.png"))); // NOI18N
-        btnRegistrar.setText("Registrar");
         btnRegistrar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnRegistrarActionPerformed(evt);
             }
         });
-        pnlBack.add(btnRegistrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 310, -1, -1));
+        pnlBack.add(btnRegistrar, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 310, -1, -1));
 
         lblNumera.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/logito.png"))); // NOI18N
         lblNumera.setAlignmentY(0.8F);

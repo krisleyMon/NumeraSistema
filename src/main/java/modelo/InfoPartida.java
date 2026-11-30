@@ -13,11 +13,12 @@ import java.util.ArrayList;
 public class InfoPartida {
 
     private ArrayList<String> informacion = new ArrayList<>();
+    private String titulo;
+    private String retroalimentacion;
 
-    public InfoPartida(Jugador jugador) {
-
+   public InfoPartida(Jugador jugador, String consejo) {
         cargarInformacion(jugador);
-
+        cargarRetroalimentacion(jugador, consejo);
     }
 
     // Carga la información de los tres niveles
@@ -34,12 +35,27 @@ public class InfoPartida {
         );
 
     }
-
+    public void cargarRetroalimentacion(Jugador jugador, String consejo) {
+        titulo = "¡Repasemos!";
+        retroalimentacion = "Esto fue lo que fallaste:\n";
+        for (String linea : jugador.getRetroalimentacion()) {
+            retroalimentacion += "\n- " + linea;
+        }
+        retroalimentacion += "\n\n" + consejo;
+    }
     // Devuelve la información según el nivel
     public String obtenerInformacion(int posicion) {
 
         return informacion.get(posicion);
 
+    }
+    
+    public String obtenerTitulo() {
+        return titulo;
+    }
+    
+    public String obtenerRetroalimentacion() {
+        return retroalimentacion;
     }
 
 }

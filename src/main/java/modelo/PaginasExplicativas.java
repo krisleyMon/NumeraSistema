@@ -25,9 +25,11 @@ public class PaginasExplicativas {
         switch (nivel) {
             case 2:
                 titulos = new String[]{
-                    "¡Aprendamos a multiplicar!"
+                    "¡Aprendamos a multiplicar!",
+                    "¡Aprendamos a dividir!"
                 };
                 contenidos = new String[]{
+                    //Multi
                     "<html><div align='center'>"
                     + "<b>¡Bienvenido al Nivel 2!</b><br>"
                     + "Aquí aprenderemos a multiplicar.<br>"
@@ -42,19 +44,20 @@ public class PaginasExplicativas {
 
                 break;
 
+            //Dividir
             case 3:
                 titulos = new String[]{
-                    "¡Aprendamos a dividir!"
+                    "¡Retos de las 4 operaciones!"
                 };
                 contenidos = new String[]{
                     "<html><div align='center'>"
                     + "<b>¡Bienvenido al Nivel 3!</b><br>"
-                    + "Aquí practicaremos las cuatro operaciones y la división.<br>"
-                    + "Dividir es repartir una cantidad en partes iguales.<br>"
-                    + "Por ejemplo, si repartes 6 manzanas entre 2 amigos,<br>"
-                    + "cada uno recibe 3 manzanas.<br>"
-                    + "<b>6 / 2 = 3</b><br>"
-                    + "El signo (/) representa la división.<br>"
+                    + "Aquí usaremos las cuatro operaciones juntas.<br>"
+                    + "Sumar junta, restar quita,<br>"
+                    + "multiplicar repite y dividir reparte.<br>"
+                    + "<b>4 + 2 = 6 &nbsp;&nbsp;&nbsp; 7 - 3 = 4</b><br>"
+                    + "<b>3 x 2 = 6 &nbsp;&nbsp;&nbsp; 6 / 2 = 3</b><br>"
+                    + "Mira bien el signo antes de responder.<br>"
                     + "<b>¡Demuestra todo lo que sabes!</b>"
                     + "</div></html>"
                 };
