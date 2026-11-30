@@ -50,6 +50,7 @@ public class GUI_Instrucciones extends javax.swing.JFrame {
     private void initComponents() {
 
         pnlBack = new javax.swing.JPanel();
+        lblInstrucciones = new javax.swing.JLabel();
         lblIntrcionesUsuario = new javax.swing.JLabel();
         lblFondoInstruciones = new javax.swing.JLabel();
         btnVolver = new javax.swing.JButton();
@@ -61,11 +62,16 @@ public class GUI_Instrucciones extends javax.swing.JFrame {
         pnlBack.setPreferredSize(new java.awt.Dimension(640, 400));
         pnlBack.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        lblIntrcionesUsuario.setFont(new java.awt.Font("Gill Sans Ultra Bold Condensed", 0, 14)); // NOI18N
+        lblInstrucciones.setFont(new java.awt.Font("Segoe UI Black", 0, 24)); // NOI18N
+        lblInstrucciones.setForeground(new java.awt.Color(255, 255, 255));
+        lblInstrucciones.setText("INSTRUCCIONES");
+        pnlBack.add(lblInstrucciones, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 0, -1, 40));
+
+        lblIntrcionesUsuario.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
         lblIntrcionesUsuario.setText("Intruciones");
         lblIntrcionesUsuario.setMaximumSize(new java.awt.Dimension(48, 116));
         lblIntrcionesUsuario.setMinimumSize(new java.awt.Dimension(48, 16));
-        pnlBack.add(lblIntrcionesUsuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 10, 390, 310));
+        pnlBack.add(lblIntrcionesUsuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 20, 390, 310));
 
         lblFondoInstruciones.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Expli.png"))); // NOI18N
         pnlBack.add(lblFondoInstruciones, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 0, 440, 330));
@@ -73,6 +79,7 @@ public class GUI_Instrucciones extends javax.swing.JFrame {
         btnVolver.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/BackOn.png"))); // NOI18N
         btnVolver.setBorderPainted(false);
         btnVolver.setContentAreaFilled(false);
+        btnVolver.setFocusPainted(false);
         btnVolver.setMaximumSize(new java.awt.Dimension(29, 29));
         btnVolver.setMinimumSize(new java.awt.Dimension(29, 29));
         btnVolver.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/images/BackOff.png"))); // NOI18N
@@ -114,6 +121,7 @@ public class GUI_Instrucciones extends javax.swing.JFrame {
     private javax.swing.JButton btnVolver;
     private javax.swing.JLabel lblFondo;
     private javax.swing.JLabel lblFondoInstruciones;
+    private javax.swing.JLabel lblInstrucciones;
     private javax.swing.JLabel lblIntrcionesUsuario;
     private javax.swing.JPanel pnlBack;
     // End of variables declaration//GEN-END:variables

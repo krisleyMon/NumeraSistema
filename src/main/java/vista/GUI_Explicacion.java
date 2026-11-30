@@ -84,12 +84,14 @@ public class GUI_Explicacion extends javax.swing.JFrame {
         btnVolver.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/BackOn.png"))); // NOI18N
         btnVolver.setBorderPainted(false);
         btnVolver.setContentAreaFilled(false);
+        btnVolver.setFocusPainted(false);
         btnVolver.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/images/BackOff.png"))); // NOI18N
         pnlBack.add(btnVolver, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 340, 160, 60));
 
         btnJugar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/ComOff.png"))); // NOI18N
         btnJugar.setBorderPainted(false);
         btnJugar.setContentAreaFilled(false);
+        btnJugar.setFocusPainted(false);
         btnJugar.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/images/ComOn.png"))); // NOI18N
         btnJugar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -101,20 +103,22 @@ public class GUI_Explicacion extends javax.swing.JFrame {
         btnSiguiente.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/SiguienteOff.png"))); // NOI18N
         btnSiguiente.setBorderPainted(false);
         btnSiguiente.setContentAreaFilled(false);
+        btnSiguiente.setFocusPainted(false);
         btnSiguiente.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/images/siguienteOn.png"))); // NOI18N
         pnlBack.add(btnSiguiente, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 130, -1, -1));
 
         btnAnterior.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/AnteriorOff (2).png"))); // NOI18N
         btnAnterior.setBorderPainted(false);
         btnAnterior.setContentAreaFilled(false);
+        btnAnterior.setFocusPainted(false);
         btnAnterior.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/images/anteriorOn (2).png"))); // NOI18N
         pnlBack.add(btnAnterior, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 140, -1, -1));
 
-        lblTitulo.setFont(new java.awt.Font("Showcard Gothic", 1, 18)); // NOI18N
-        lblTitulo.setText("jLabel1");
-        pnlBack.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 20, 240, 40));
+        lblTitulo.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
+        lblTitulo.setForeground(new java.awt.Color(255, 255, 255));
+        pnlBack.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 10, 240, 40));
 
-        lblContenido.setFont(new java.awt.Font("Showcard Gothic", 1, 12)); // NOI18N
+        lblContenido.setFont(new java.awt.Font("Segoe UI Black", 1, 12)); // NOI18N
         lblContenido.setText("jLabel2");
         pnlBack.add(lblContenido, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 50, 310, 270));
 

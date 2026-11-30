@@ -96,12 +96,14 @@ public class ControladorExplicacion implements ActionListener{
         }
     }
 
+      //Esto para volver a la piramide
     public void volverPiramide() {
         vistaExpli.dispose();
         vistaPiramide.setLocationRelativeTo(null);
         vistaPiramide.setVisible(true);
     }
 
+    
    public void abrirJuego() {
     GUI_Juego vistaJuego = new GUI_Juego();
     ControladorJuego controlador = new ControladorJuego(vistaJuego, vistaPiramide, modeloPiramide, numeroNivel - 1);
