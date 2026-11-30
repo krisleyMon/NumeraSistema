@@ -59,6 +59,7 @@ public class GUI_Portada extends javax.swing.JFrame {
         btnRegistrar.setContentAreaFilled(false);
         btnRegistrar.setFocusPainted(false);
         btnRegistrar.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnRegistroAmariloo.png"))); // NOI18N
+        btnRegistrar.setText("Registrar");
         btnRegistrar.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnRegistrarActionPerformed(evt);
