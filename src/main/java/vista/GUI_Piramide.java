@@ -40,7 +40,6 @@ public class GUI_Piramide extends javax.swing.JFrame {
     btnNivel3.setEnabled(nivel3Desbloqueado);
     
 }
-    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

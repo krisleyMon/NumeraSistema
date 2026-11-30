@@ -76,13 +76,13 @@
         <Component class="javax.swing.JButton" name="btnInicio">
           <Properties>
             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/images/EmpeOff.png"/>
+              <Image iconType="3" name="/images/Eoff.png"/>
             </Property>
             <Property name="borderPainted" type="boolean" value="false"/>
             <Property name="contentAreaFilled" type="boolean" value="false"/>
             <Property name="focusPainted" type="boolean" value="false"/>
             <Property name="pressedIcon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
-              <Image iconType="3" name="/images/EmpeOn.png"/>
+              <Image iconType="3" name="/images/Eon.png"/>
             </Property>
           </Properties>
           <Events>

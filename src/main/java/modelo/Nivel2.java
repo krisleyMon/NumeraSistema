@@ -27,7 +27,7 @@ public class Nivel2 extends Niveles {
 
     public Nivel2() {
         super(2, 5, "");
-        
+      
     }
 
     public String[] getOpciones(){
