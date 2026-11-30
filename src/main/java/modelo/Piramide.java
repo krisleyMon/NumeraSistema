@@ -14,7 +14,11 @@ public class Piramide {
 
     //Quise trabajar con ArrayList, por si más adelante le queremos meter más de 3 niveles
     private ArrayList<Niveles> niveles = new ArrayList<>();
+    private Jugador jugador = new Jugador("JUGADOR",0,3,0,1);
+    
 
+    
+    
     public Piramide() {
         cargarNiveles();
         
@@ -23,7 +27,11 @@ public class Piramide {
         }
     }
 
-    //Esto ya carga los niveles, es mejor hacerlo en piramide
+    public Jugador getJugador() {
+        return jugador;
+    }
+
+//Esto ya carga los niveles, es mejor hacerlo en piramide
     public void cargarNiveles() {
         niveles.add(new Nivel1());
         niveles.add(new Nivel2());

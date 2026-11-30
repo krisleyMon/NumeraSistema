@@ -83,7 +83,10 @@ public class Jugador { //Falta comprar vida
        RespuestasIncorrectas++;  
     }
 
-     
+    public void ReiniciarContadorRespuestas() {
+         RespuestasCorrectas=0; 
+         RespuestasIncorrectas=0;  
+    }
      
 
 //modificar informacion del jugador 
