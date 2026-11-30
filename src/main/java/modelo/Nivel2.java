@@ -41,7 +41,7 @@ public class Nivel2 extends Niveles {
 
     @Override
     public String getOperaciones() {
-        return "MULTIPLICACIONES";
+        return "MULTIPLICACIONES Y DIVICIONES";
     }
 
     @Override
