@@ -33,17 +33,18 @@ public class ControladorJuego implements ActionListener {
     private int numeroPregunta = 0; //0 es igual al apregunta número 1
     private boolean preguntaRespondida = false; //Esto para que cada pregunta inicie en falsa
 
-    public ControladorJuego(GUI_Juego vistaJuego, GUI_Piramide vistaPiramide) {
-        this.vistaJuego = vistaJuego;
-        this.vistaPiramide = vistaPiramide;
-        banco = new BancoPreguntas();
-        jugador = new Jugador("JUGADOR", 0, 3, 0, 1);
-        piramide = new Piramide();
-        //Falta para pedir nombre
+    public ControladorJuego(GUI_Juego vistaJuego, GUI_Piramide vistaPiramide, Piramide piramide, int nivelActual) {
+    this.vistaJuego = vistaJuego;
+    this.vistaPiramide = vistaPiramide;
+    this.piramide = piramide;
+    this.nivelActual = nivelActual;
 
-        vistaJuego.addButtonListener(this);
-        cargarPregunta();
-    }//Fin constructor
+    banco = new BancoPreguntas();
+    jugador = new Jugador("JUGADOR", 0, 3, 0, 1);
+
+    vistaJuego.addButtonListener(this);
+    cargarPregunta();
+}
 
     @Override
     public void actionPerformed(ActionEvent e) {
@@ -144,6 +145,7 @@ public class ControladorJuego implements ActionListener {
          numeroPregunta++;
         cargarPregunta();
         } else{
+        terminarNivel();
         mostrarResultados();
         }
        
@@ -165,13 +167,13 @@ public class ControladorJuego implements ActionListener {
         cargarPregunta();
     }//Fin metodo
 
-   private void terminarNivel() {
-     piramide.completarNivel(nivelActual + 1); //Desbloquea el siguiente nivel
-     jugador.agregarvida(); //Esto es para su vida extra
-
-        //Debemos elegir si es joptionPane o vista *****
-    volverPiramide();
-   
-    }//Fin metodo
+   public void terminarNivel() {
+    piramide.completarNivel(nivelActual + 1); 
+    jugador.agregarvida(); 
+    vistaPiramide.actualizarEstadoNiveles(
+            piramide.estaDesbloqueado(1),
+            piramide.estaDesbloqueado(2),
+            piramide.estaDesbloqueado(3));
+}//Fin metodo
 
 }//Fin de la clase

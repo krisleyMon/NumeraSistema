@@ -8,6 +8,7 @@ package controlador;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import modelo.PaginasExplicativas;
+import modelo.Piramide;
 import vista.GUI_Explicacion;
 import vista.GUI_Juego;
 import vista.GUI_Piramide;
@@ -20,16 +21,20 @@ import vista.GUI_Piramide;
 public class ControladorExplicacion implements ActionListener{
     
     private GUI_Explicacion vistaExpli;
+    private Piramide modeloPiramide;
     private GUI_Piramide vistaPiramide;
     private PaginasExplicativas modelo;
+    private int numeroNivel;
 
     private int paginaActual = 0;
 
-    public ControladorExplicacion(GUI_Explicacion vistaExpli, GUI_Piramide vistaPiramide) {
+    public ControladorExplicacion(GUI_Explicacion vistaExpli, GUI_Piramide vistaPiramide,Piramide modeloPiramide,int numeroNivel) {
         this.vistaExpli = vistaExpli;
         this.vistaPiramide = vistaPiramide;
+        this.modeloPiramide = modeloPiramide;
+        this.numeroNivel = numeroNivel;
 
-        modelo = new PaginasExplicativas();
+        modelo = new PaginasExplicativas(numeroNivel);
         vistaExpli.addButtonListener(this);
 
         mostrarPagina();
@@ -98,11 +103,11 @@ public class ControladorExplicacion implements ActionListener{
     }
 
    public void abrirJuego() {
-        GUI_Juego vistaJuego = new GUI_Juego();
-        ControladorJuego controladorJuego = new ControladorJuego(vistaJuego, vistaPiramide);
+    GUI_Juego vistaJuego = new GUI_Juego();
+    ControladorJuego controlador = new ControladorJuego(vistaJuego, vistaPiramide, modeloPiramide, numeroNivel - 1);
 
-        vistaExpli.setVisible(false);
-        vistaJuego.setLocationRelativeTo(null);
-        vistaJuego.setVisible(true);
-    }
+    vistaExpli.setVisible(false);
+    vistaJuego.setLocationRelativeTo(null);
+    vistaJuego.setVisible(true);
+}
 }

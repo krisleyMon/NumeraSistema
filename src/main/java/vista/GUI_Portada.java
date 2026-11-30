@@ -66,16 +66,16 @@ public class GUI_Portada extends javax.swing.JFrame {
         });
         pnlBack.add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 320, 120, 50));
 
-        btnInicio.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/EmpeOff.png"))); // NOI18N
+        btnInicio.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Eoff.png"))); // NOI18N
         btnInicio.setBorderPainted(false);
         btnInicio.setContentAreaFilled(false);
-        btnInicio.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/images/EmpeOn.png"))); // NOI18N
+        btnInicio.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Eon.png"))); // NOI18N
         btnInicio.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnInicioActionPerformed(evt);
             }
         });
-        pnlBack.add(btnInicio, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 220, -1, 160));
+        pnlBack.add(btnInicio, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 260, 290, 90));
 
         btnInstrucciones.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Como.png"))); // NOI18N
         btnInstrucciones.setBorderPainted(false);

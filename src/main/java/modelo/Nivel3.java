@@ -26,7 +26,7 @@ public class Nivel3 extends Niveles {
     }
 
     public Nivel3() {
-        super(1, 5, "");
+        super(3, 5, "");
         
     }
 
