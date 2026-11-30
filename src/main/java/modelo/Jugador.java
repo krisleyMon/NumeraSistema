@@ -17,7 +17,10 @@ public class Jugador { //Falta comprar vida
     private int puntos;
     private int nivelActual;
     private int racha;
-    //Inicializamos la informacion del jugador con la dstos iniciales  
+   private int RespuestasCorrectas;
+   private int RespuestasIncorrectas;
+    
+//Inicializamos la informacion del jugador con la dstos iniciales  
 
     public Jugador(String nombre, int edad, int vidas, int puntos, int nivelActual) {
         this.nombre = nombre;
@@ -28,7 +31,16 @@ public class Jugador { //Falta comprar vida
         this.racha = 0;
     }
 
-    //odtener informacion del jugador 
+  
+    
+
+
+
+
+
+
+
+//odtener informacion del jugador 
     public String getNombre() {
         return nombre;
     }
@@ -53,7 +65,28 @@ public class Jugador { //Falta comprar vida
         return racha;
     }
 
-    //modificar informacion del jugador 
+    public int getRespuestasCorrectas() {
+        return RespuestasCorrectas;
+    }
+
+    public int getRespuestasIncorrectas() {
+        return RespuestasIncorrectas;
+    }
+
+
+//Metodos para contar las respuetas correctas eh incorrectas;
+    public void ContarRespuestaCorrecta(){
+       RespuestasCorrectas++;  
+    }
+    
+     public void ContarRespuestaIncorrecta(){
+       RespuestasIncorrectas++;  
+    }
+
+     
+     
+
+//modificar informacion del jugador 
     //suma una vida al jugador solo si las vidas que tiene son menos de tres 
     public void agregarvida() {
         if (vidas < 3) {

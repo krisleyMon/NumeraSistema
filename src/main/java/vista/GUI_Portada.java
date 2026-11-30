@@ -78,7 +78,6 @@ public class GUI_Portada extends javax.swing.JFrame {
             }
         });
         pnlBack.add(btnInicio, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 200, -1, 160));
-        pnlBack.add(btnInicio, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 220, -1, 160));
 
         btnInstrucciones.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Como.png"))); // NOI18N
         btnInstrucciones.setBorderPainted(false);

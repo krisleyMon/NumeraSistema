@@ -40,7 +40,8 @@ public class ControladorJuego implements ActionListener {
     public ControladorJuego(GUI_Juego vistaJuego, GUI_Piramide vistaPiramide) {
         this.vistaJuego = vistaJuego;
         this.vistaPiramide = vistaPiramide;
-      ReproductorDeSonidos.reproductorMusica("Ambientacion.mp3.mpeg");
+
+        ReproductorDeSonidos.reproductorMusica("Ambientacion.mp3.mpeg");
         banco = new BancoPreguntas();
         jugador = new Jugador("JUGADOR", 0, 3, 0, 1);
         piramide = new Piramide();
@@ -55,6 +56,7 @@ public class ControladorJuego implements ActionListener {
         String op = e.getActionCommand();
         switch (op) {
             case "VOLVER": //piramide
+
                 volverPiramide();
                 break;
             case "SIGUIENTE":
@@ -63,6 +65,7 @@ public class ControladorJuego implements ActionListener {
             case "ANTERIOR":
                 PreguntaAnterior();
                 break;
+
             case "TIENDA":
                 abrirTienda();
                 break;
@@ -84,7 +87,8 @@ public class ControladorJuego implements ActionListener {
     }//Fin metodo
 
     public void volverPiramide() {
-      ReproductorDeSonidos.detenerMusica();
+
+        ReproductorDeSonidos.detenerMusica();
         vistaJuego.dispose();
         vistaPiramide.setLocationRelativeTo(null);
         vistaPiramide.setVisible(true);
@@ -92,11 +96,19 @@ public class ControladorJuego implements ActionListener {
 
     private void responder(String respuesta) {
 
+        
+       
+      
+        
         //Esto nos ayuda a evitar la misma pregunta
         if (preguntaRespondida || respuesta.isEmpty()) {
             return;
         }//Fin if
 
+       if (!jugador.tieneVidas()) {
+            return;
+        }//Fin if
+        
         preguntaRespondida = true;
         respondidas[numeroPregunta] = true;
         vistaJuego.habilitarRespuestas(false);
@@ -104,11 +116,17 @@ public class ControladorJuego implements ActionListener {
         if (preguntaActual.ValidarRespuesta(respuesta)) {
             ReproductorDeSonidos.reproducirSonidos("Correcto.mp3.mpeg");
             jugador.respuestaCorrecta(); //Falta vista o joptionpane
-
+           jugador.ContarRespuestaCorrecta();
         } else {
             ReproductorDeSonidos.reproducirSonidos("Perder.mp3.mpeg");
             jugador.respuestaIncorrecta(); //Falta vista o joptionpane
-            //Falta no comprendo del todo
+            jugador.ContarRespuestaIncorrecta();
+          
+            if(!jugador.tieneVidas()){
+                vistaJuego.habilitarRespuestas(false);
+            }
+
+          //Falta no comprendo del todo
         }//Fin else
 
         actualizarInformacion();
@@ -144,27 +162,25 @@ public class ControladorJuego implements ActionListener {
                 jugador.getPuntos(), jugador.getVidas(), jugador.getRacha());
     }//Fin metodo
 
- 
-    public void PreguntaAnterior() {
-        if (numeroPregunta > 0) {
-            numeroPregunta--;
-            cargarPregunta();
-        }
-    }
-    
-      public void mostrarResultados() {
+    public void mostrarResultados() {
         GUI_Resultados vistaResultados = new GUI_Resultados();
         InfoPartida info = new InfoPartida(jugador);
         ControladorInfoNivel controlador = new ControladorInfoNivel(vistaResultados, info, vistaPiramide);
+        ReproductorDeSonidos.detenerMusica();
         vistaJuego.dispose();
         vistaResultados.setLocationRelativeTo(null);
         vistaResultados.setVisible(true);
     }
 
     public void siguientePregunta() {
+        if (!jugador.tieneVidas()) {
+            return;
+         }//Fin if
+        
         if (!preguntaRespondida) {
             return;
         }//Fin if
+        
         if (numeroPregunta < preguntaActual.getCantidadEjercicios() - 1) {
             numeroPregunta++;
             cargarPregunta();
@@ -172,20 +188,37 @@ public class ControladorJuego implements ActionListener {
             mostrarResultados();
         }
     }
-//Esto para cuando el jugador se queda sin vidas, se debe de reiniciar el nivel actual
-    public void reiniciarNivel() {
 
-        jugador.reiniciarVidas();
+    public void PreguntaAnterior() {
+        if (numeroPregunta > 0) {
+            numeroPregunta--;
+            cargarPregunta();
+        }
+    }
+
+//Esto para cuando el jugador se queda sin vidas, se debe de reiniciar el nivel actual
+    private void reiniciarNivel() {
         numeroPregunta = 0;
         respondidas = null;
         cargarPregunta();
-        
+
     }//Fin metodo
 
-    public void terminarNivel() {
+    private void terminarNivel() {
+       jugador.reiniciarVidas();
         piramide.completarNivel(nivelActual + 1); //Desbloquea el siguiente nivel
-        jugador.agregarvida(); //Esto es para su vida extra
+       
 
     }//Fin metodo
 
-}//Fin de la clase
+    //Esto es para que el controlador logre abrir la tienda de vidas
+    private void abrirTienda() {
+        GUI_TiendaDeVidas vistaTienda = new GUI_TiendaDeVidas();
+        ControladorTiendaVidas controladorTienda = new ControladorTiendaVidas(vistaTienda, jugador, vistaJuego, this);
+
+        vistaJuego.setVisible(false);
+        vistaTienda.setLocationRelativeTo(null);
+        vistaTienda.setVisible(true);
+    }//Fin metodo
+
+}
