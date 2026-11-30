@@ -44,8 +44,24 @@ public class ControladorRegistro implements ActionListener {
 
     }//Fin @Override
 
+    //Valida el nombre y edad, los guarda y muestra el resultado en el área de texto
     private void guardar() {
-
+        String nombre = vistaRegistro.getNombre();
+        int edad = leerEdad();
+        
+        if (nombre.isEmpty()){
+            vistaRegistro.mostrarMensaje("Escribe tu nombre");
+            
+        }else if (edad == -1){
+            vistaRegistro.mostrarMensaje("Escribe tu edad en números");
+            
+        }else if (!registro.edadValida(edad)){
+            
+            vistaRegistro.mostrarMensaje(registro.mensajeEdadNoValida(edad));
+        } else {
+            registro.registrar(nombre, edad);
+            vistaRegistro.mostrarMensaje(registro.mensajeMotivacional());
+        }//Fin if-else
     }//Fin metodo
 
     private int leerEdad() {
@@ -59,8 +75,8 @@ public class ControladorRegistro implements ActionListener {
     //Cierra registro y vuelve a la portada
     private void volverPortada() {
         vistaRegistro.dispose();
-        vistaRegistro.setLocationRelativeTo(null);
-        vistaRegistro.setVisible(true);
+        vistaPortada.setLocationRelativeTo(null);
+        vistaPortada.setVisible(true);
     }//Fin metodo
 
 }//Fin clase ControladorRegistro

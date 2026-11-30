@@ -7,6 +7,7 @@ package controlador;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import modelo.Piramide;
+import modelo.Registro;
 import vista.GUI_Explicacion;
 import vista.GUI_Piramide;
 import vista.GUI_Portada;
@@ -22,14 +23,14 @@ public class ControladorPiramide implements ActionListener{
     private Piramide modeloPiramide;
 
     private GUI_Portada vista;
-    
+    private Registro registro = new Registro();
     
     private int paginaActual = 0;
 
-    public ControladorPiramide(GUI_Piramide vistaPiramide, GUI_Portada vista) {
+    public ControladorPiramide(GUI_Piramide vistaPiramide, GUI_Portada vista, Registro registro) {
         this.vistaPiramide = vistaPiramide;
         this.vista = vista;
-        this.modeloPiramide = new Piramide();
+        this.modeloPiramide = new Piramide(registro.getNombre(), registro.getEdad());
 
         vistaPiramide.addButtonListener(this);
         refrescarNiveles();

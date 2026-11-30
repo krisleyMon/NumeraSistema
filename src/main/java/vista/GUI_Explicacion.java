@@ -120,7 +120,7 @@ public class GUI_Explicacion extends javax.swing.JFrame {
 
         lblContenido.setFont(new java.awt.Font("Segoe UI Black", 1, 12)); // NOI18N
         lblContenido.setText("jLabel2");
-        pnlBack.add(lblContenido, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 50, 310, 270));
+        pnlBack.add(lblContenido, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 70, 330, 240));
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Expli.png"))); // NOI18N
         pnlBack.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, -10, -1, -1));

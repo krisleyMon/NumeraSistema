@@ -16,11 +16,12 @@ public class GUI_Registro extends javax.swing.JFrame {
 
     public GUI_Registro() {
         initComponents();
+        
     }
 
     public void addListenerRegistro(ActionListener listener){
         btnGuardar.setActionCommand("GUARDAR");
-        btnVolver.setActionCommand("Volver");
+        btnVolver.setActionCommand("VOLVER");
         
         btnGuardar.addActionListener(listener);
         btnVolver.addActionListener(listener);
