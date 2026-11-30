@@ -93,5 +93,7 @@ public abstract class Niveles implements Validar{
     @Override
     public abstract boolean ValidarRespuesta(String respuesta);
     
+    public abstract String getConsejo();
+    
 
 }//Fin de la clase

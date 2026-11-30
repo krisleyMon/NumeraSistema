@@ -48,4 +48,10 @@ public class Nivel2 extends Niveles {
     public boolean ValidarRespuesta(String respuesta) {
         return respuestasCorrectas.equals(respuesta);
     }
+
+    @Override
+    public String getConsejo() {
+       return "Recuerda: multiplicar es sumar un "
+               + "mismo número varias veces.";
+    }
 }       

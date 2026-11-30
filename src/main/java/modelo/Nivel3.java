@@ -48,4 +48,9 @@ public class Nivel3 extends Niveles {
     public boolean ValidarRespuesta(String respuesta) {
         return respuestasCorrectas.equals(respuesta);
     }
+
+    @Override
+    public String getConsejo() {
+    return "Revisa bien el signo de cada operación antes de elegir.";    
+    }
 }

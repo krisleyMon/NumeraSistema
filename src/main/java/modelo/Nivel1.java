@@ -42,4 +42,9 @@ public class Nivel1 extends Niveles {
     public boolean ValidarRespuesta(String respuesta) {
         return respuestasCorrectas.equals(respuesta);
     }
+
+    @Override
+    public String getConsejo() {
+        return "Recuerda: sumar es juntar y restar es quitar.";
+    }
 }

@@ -116,7 +116,7 @@ public class GUI_Explicacion extends javax.swing.JFrame {
 
         lblTitulo.setFont(new java.awt.Font("Segoe UI Black", 1, 18)); // NOI18N
         lblTitulo.setForeground(new java.awt.Color(255, 255, 255));
-        pnlBack.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 10, 240, 40));
+        pnlBack.add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 10, 250, 40));
 
         lblContenido.setFont(new java.awt.Font("Segoe UI Black", 1, 12)); // NOI18N
         lblContenido.setText("jLabel2");
