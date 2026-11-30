@@ -15,14 +15,15 @@ public class Piramide {
     //Quise trabajar con ArrayList, por si más adelante le queremos meter más de 3 niveles
     private ArrayList<Niveles> niveles = new ArrayList<>();
     private Jugador jugador;
-    
+    private boolean [][] respondidas;
+    private int [] preguntaActual;
 
     
     
     public Piramide(String nombre, int edad) {
         jugador = new Jugador(nombre, edad,3,0,1);
         cargarNiveles();
-        
+        inciairPogreso();
         if (!niveles.isEmpty()) {
             niveles.get(0).desbloquear();
         }
@@ -32,6 +33,17 @@ public class Piramide {
         return jugador;
     }
 
+    public int getPreguntaActual(int nivel) {
+        return preguntaActual[nivel];
+    }
+
+    public void setPreguntaActual(int nivel, int pregunta) {
+        preguntaActual[nivel] = pregunta;
+    }
+
+    
+    
+    
 //Esto ya carga los niveles, es mejor hacerlo en piramide
     public void cargarNiveles() {
         niveles.add(new Nivel1());
@@ -66,4 +78,50 @@ public class Piramide {
             niveles.get(numero).desbloquear();
         }//Fin if
     }//Fin metodo
+
+//Metodos´para resolver error de puntos infinitos por piramide
+    public void inciairPogreso(){
+     //guarda las preguntas respondidas de cada nivel
+        respondidas = new boolean[niveles.size()][];
+    // guarda la pregunata actual de cada nivel
+        preguntaActual = new int [niveles.size()];
+        
+       for(int i =0; i<niveles.size();i++){
+        // cantidas de ejercisios del nivel   
+           respondidas[i] = new boolean[niveles.get(i).getCantidadEjercicios()];
+      //Todas las posiciones comienzan en falso
+       
+       }    
+        
+    }
+
+    public boolean[] obtenerPreguntasRespondidas(int nivel){ 
+        return respondidas[nivel]; 
+    }
+
+  public boolean pogresoDelNivel (int nivel){
+      
+     for(int i =0; i<niveles.size();i++){
+        //Comprueba que las preguntas esten respondidas
+         if(respondidas[nivel][i] ==true){
+             return true;
+         }
+     }  
+    //Si  ninguna fue respondida retorna false
+    return false;
+      
+  }  
+
+  public void reiniciarPogreso(int nivel){
+      
+    //se crea un nuevo arreglo con todas las preguntas sin responder
+    respondidas[nivel] = new boolean[niveles.get(nivel).getCantidadEjercicios()];
+    
+    //regresar a la primera pregunta 
+    preguntaActual[nivel] =0;
+      
+  }
+
+
+
 }//Fin de la clase
