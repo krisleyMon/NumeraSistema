@@ -37,19 +37,19 @@ public class ControladorJuego implements ActionListener {
     private boolean preguntaRespondida = false; //Esto para que cada pregunta inicie en falsa
     private boolean[] respondidas;  //Esto guarda las preguntas que ya se respondieron, es para que no se respondan varias veces
 
-    public ControladorJuego(GUI_Juego vistaJuego, GUI_Piramide vistaPiramide) {
+    public ControladorJuego(GUI_Juego vistaJuego, GUI_Piramide vistaPiramide, Piramide piramide, int nivelActual) {
         this.vistaJuego = vistaJuego;
         this.vistaPiramide = vistaPiramide;
-
+        this.piramide = piramide;
+        this.nivelActual = nivelActual;
         ReproductorDeSonidos.reproductorMusica("Ambientacion.mp3.mpeg");
+
         banco = new BancoPreguntas();
         jugador = new Jugador("JUGADOR", 0, 3, 0, 1);
-        piramide = new Piramide();
-        //Falta para pedir nombre
 
         vistaJuego.addButtonListener(this);
         cargarPregunta();
-    }//Fin constructor
+    }
 
     @Override
     public void actionPerformed(ActionEvent e) {
@@ -96,19 +96,15 @@ public class ControladorJuego implements ActionListener {
 
     private void responder(String respuesta) {
 
-        
-       
-      
-        
         //Esto nos ayuda a evitar la misma pregunta
         if (preguntaRespondida || respuesta.isEmpty()) {
             return;
         }//Fin if
 
-       if (!jugador.tieneVidas()) {
+        if (!jugador.tieneVidas()) {
             return;
         }//Fin if
-        
+
         preguntaRespondida = true;
         respondidas[numeroPregunta] = true;
         vistaJuego.habilitarRespuestas(false);
@@ -116,17 +112,17 @@ public class ControladorJuego implements ActionListener {
         if (preguntaActual.ValidarRespuesta(respuesta)) {
             ReproductorDeSonidos.reproducirSonidos("Correcto.mp3.mpeg");
             jugador.respuestaCorrecta(); //Falta vista o joptionpane
-           jugador.ContarRespuestaCorrecta();
+            jugador.ContarRespuestaCorrecta();
         } else {
             ReproductorDeSonidos.reproducirSonidos("Perder.mp3.mpeg");
             jugador.respuestaIncorrecta(); //Falta vista o joptionpane
             jugador.ContarRespuestaIncorrecta();
-          
-            if(!jugador.tieneVidas()){
+
+            if (!jugador.tieneVidas()) {
                 vistaJuego.habilitarRespuestas(false);
             }
 
-          //Falta no comprendo del todo
+            //Falta no comprendo del todo
         }//Fin else
 
         actualizarInformacion();
@@ -175,19 +171,21 @@ public class ControladorJuego implements ActionListener {
     public void siguientePregunta() {
         if (!jugador.tieneVidas()) {
             return;
-         }//Fin if
-        
+        }//Fin if
+
         if (!preguntaRespondida) {
             return;
         }//Fin if
-        
+
         if (numeroPregunta < preguntaActual.getCantidadEjercicios() - 1) {
             numeroPregunta++;
             cargarPregunta();
         } else {
-            mostrarResultados();
-        }
-    }
+                terminarNivel();
+                mostrarResultados();
+            }//Fin if-else
+        }//Fin metodo
+
 
     public void PreguntaAnterior() {
         if (numeroPregunta > 0) {
@@ -204,11 +202,13 @@ public class ControladorJuego implements ActionListener {
 
     }//Fin metodo
 
-    private void terminarNivel() {
-       jugador.reiniciarVidas();
-        piramide.completarNivel(nivelActual + 1); //Desbloquea el siguiente nivel
-       
-
+    public void terminarNivel() {
+        jugador.reiniciarVidas();
+        piramide.completarNivel(nivelActual + 1); //Desbloquea el siguiente nivel 
+        vistaPiramide.actualizarEstadoNiveles(
+                piramide.estaDesbloqueado(1),
+                piramide.estaDesbloqueado(2),
+                piramide.estaDesbloqueado(3));
     }//Fin metodo
 
     //Esto es para que el controlador logre abrir la tienda de vidas
@@ -220,5 +220,4 @@ public class ControladorJuego implements ActionListener {
         vistaTienda.setLocationRelativeTo(null);
         vistaTienda.setVisible(true);
     }//Fin metodo
-
-}
+}//Fin de la clase

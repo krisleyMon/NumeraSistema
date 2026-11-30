@@ -24,7 +24,7 @@ public class Piramide {
     }
 
     //Esto ya carga los niveles, es mejor hacerlo en piramide
-    private void cargarNiveles() {
+    public void cargarNiveles() {
         niveles.add(new Nivel1());
         niveles.add(new Nivel2());
         niveles.add(new Nivel3());

@@ -56,21 +56,37 @@ public class ControladorPiramide implements ActionListener{
         }
     }
     
-    private void abrirNivel1() {
+    public void abrirNivel1() {
         GUI_Explicacion vistaExpli = new GUI_Explicacion();
-        ControladorExplicacion controladorExpli = new ControladorExplicacion(vistaExpli, vistaPiramide);
+        ControladorExplicacion controladorExpli = new ControladorExplicacion(vistaExpli, vistaPiramide,modeloPiramide, 1);
 
         vistaPiramide.setVisible(false);
         vistaExpli.setLocationRelativeTo(null);
         vistaExpli.setVisible(true);
     }
 
-    private void abrirNivel2() {
-        // Aquí abres el Nivel 2
+    public void abrirNivel2() {
+       if (!modeloPiramide.estaDesbloqueado(2)) {
+            return;
+        }
+        GUI_Explicacion vistaExpli = new GUI_Explicacion();
+        ControladorExplicacion controladorExpli = new ControladorExplicacion(vistaExpli, vistaPiramide, modeloPiramide, 2);
+
+        vistaPiramide.setVisible(false);
+        vistaExpli.setLocationRelativeTo(null);
+        vistaExpli.setVisible(true);
     }
 
-    private void abrirNivel3() {
-        // Aquí abres el Nivel 3
+    public void abrirNivel3() {
+         if (!modeloPiramide.estaDesbloqueado(3)) {
+        return;
+    }
+    GUI_Explicacion vistaExpli = new GUI_Explicacion();
+    ControladorExplicacion controladorExpli = new ControladorExplicacion(vistaExpli, vistaPiramide, modeloPiramide, 3);
+    
+    vistaPiramide.setVisible(false);
+    vistaExpli.setLocationRelativeTo(null);
+    vistaExpli.setVisible(true);
     }
 
    public void volverMenu() {

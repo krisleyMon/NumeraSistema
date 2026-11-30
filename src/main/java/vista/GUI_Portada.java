@@ -67,11 +67,11 @@ public class GUI_Portada extends javax.swing.JFrame {
         });
         pnlBack.add(btnSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 340, 120, 50));
 
-        btnInicio.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/EmpeOff.png"))); // NOI18N
+        btnInicio.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Eoff.png"))); // NOI18N
         btnInicio.setBorderPainted(false);
         btnInicio.setContentAreaFilled(false);
         btnInicio.setFocusPainted(false);
-        btnInicio.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/images/EmpeOn.png"))); // NOI18N
+        btnInicio.setPressedIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Eon.png"))); // NOI18N
         btnInicio.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnInicioActionPerformed(evt);
