@@ -45,8 +45,7 @@ public class GUI_Registro extends javax.swing.JFrame {
 
         pnlBack = new javax.swing.JPanel();
         btnGuardar = new javax.swing.JButton();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        txtFrase = new javax.swing.JTextArea();
+        txtFrase = new javax.swing.JTextField();
         txtEdad = new javax.swing.JTextField();
         txtNombre = new javax.swing.JTextField();
         lblEdad = new javax.swing.JLabel();
@@ -57,27 +56,29 @@ public class GUI_Registro extends javax.swing.JFrame {
         lblFondo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setResizable(false);
 
         pnlBack.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        btnGuardar.setText("Guardar");
-        pnlBack.add(btnGuardar, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 200, -1, -1));
+        btnGuardar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/btnGuardar.png"))); // NOI18N
+        btnGuardar.setBorderPainted(false);
+        btnGuardar.setContentAreaFilled(false);
+        btnGuardar.setFocusPainted(false);
+        btnGuardar.addActionListener(this::btnGuardarActionPerformed);
+        pnlBack.add(btnGuardar, new org.netbeans.lib.awtextra.AbsoluteConstraints(221, 200, 150, -1));
 
-        txtFrase.setColumns(20);
-        txtFrase.setRows(5);
-        jScrollPane1.setViewportView(txtFrase);
-
-        pnlBack.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 240, 310, 70));
-        pnlBack.add(txtEdad, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 170, 120, -1));
-        pnlBack.add(txtNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 110, 120, -1));
+        txtFrase.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
+        pnlBack.add(txtFrase, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 260, 350, 50));
+        pnlBack.add(txtEdad, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 170, 120, -1));
+        pnlBack.add(txtNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 110, 120, -1));
 
         lblEdad.setFont(new java.awt.Font("Segoe UI Black", 0, 18)); // NOI18N
         lblEdad.setText("¿Cúal es tu edad?");
-        pnlBack.add(lblEdad, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 140, -1, -1));
+        pnlBack.add(lblEdad, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 140, -1, -1));
 
         lblNombre.setFont(new java.awt.Font("Segoe UI Black", 0, 18)); // NOI18N
         lblNombre.setText("¿Cómo te llamas?");
-        pnlBack.add(lblNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 80, -1, -1));
+        pnlBack.add(lblNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 80, -1, -1));
 
         lblRegistro.setFont(new java.awt.Font("Segoe UI Black", 3, 24)); // NOI18N
         lblRegistro.setForeground(new java.awt.Color(255, 255, 255));
@@ -111,10 +112,13 @@ public class GUI_Registro extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnGuardarActionPerformed
+
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnGuardar;
     private javax.swing.JButton btnVolver;
-    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblEdad;
     private javax.swing.JLabel lblFondo;
     private javax.swing.JLabel lblFondoInstruciones1;
@@ -122,7 +126,7 @@ public class GUI_Registro extends javax.swing.JFrame {
     private javax.swing.JLabel lblRegistro;
     private javax.swing.JPanel pnlBack;
     private javax.swing.JTextField txtEdad;
-    private javax.swing.JTextArea txtFrase;
+    private javax.swing.JTextField txtFrase;
     private javax.swing.JTextField txtNombre;
     // End of variables declaration//GEN-END:variables
 }

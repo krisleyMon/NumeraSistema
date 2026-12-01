@@ -45,10 +45,16 @@ public class ControladorJuego implements ActionListener {
         this.piramide = piramide;
         this.nivelActual = nivelActual;
         ReproductorDeSonidos.reproductorMusica("Ambientacion.mp3.mpeg");
-
+        //piramide
         banco = new BancoPreguntas();
         jugador = piramide.getJugador();
-        jugador.ReiniciarContadorRespuestas();
+       respondidas = piramide.obtenerPreguntasRespondidas(nivelActual);
+       numeroPregunta = piramide.getPreguntaActual(nivelActual);
+       
+       //comprobar si el nivel tiene pogreso
+       if(!piramide.pogresoDelNivel(nivelActual)){
+          jugador.ReiniciarContadorRespuestas(); 
+       }
         jugador.cambiarNivelJugador(nivelActual +1);
 
         vistaJuego.addButtonListener(this);
@@ -143,7 +149,7 @@ public class ControladorJuego implements ActionListener {
     public void cargarPregunta() {
 
         preguntaActual = banco.obtenerPreguntas(nivelActual, numeroPregunta);
-
+        piramide.setPreguntaActual(nivelActual, numeroPregunta);
         if (respondidas == null) {
             respondidas = new boolean[preguntaActual.getCantidadEjercicios()];
         }//Fin if

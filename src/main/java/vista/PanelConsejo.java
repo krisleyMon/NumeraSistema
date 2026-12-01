@@ -58,10 +58,12 @@ public class PanelConsejo extends javax.swing.JPanel {
         lblTitulo.setPreferredSize(new java.awt.Dimension(260, 40));
         add(lblTitulo, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 10, -1, -1));
 
-        lblContenido.setFont(new java.awt.Font("Segoe UI Black", 0, 18)); // NOI18N
+        lblContenido.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
         lblContenido.setPreferredSize(new java.awt.Dimension(350, 140));
-        add(lblContenido, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 70, 390, 240));
+        add(lblContenido, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 70, 390, 240));
 
+        lblDonfo.setBackground(new java.awt.Color(255, 255, 255));
+        lblDonfo.setForeground(new java.awt.Color(102, 255, 102));
         lblDonfo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Expli.png"))); // NOI18N
         add(lblDonfo, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 450, 350));
     }// </editor-fold>//GEN-END:initComponents

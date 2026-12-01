@@ -56,6 +56,7 @@ public class GUI_Resultados extends javax.swing.JFrame {
         lbl_fondo = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setResizable(false);
 
         Pln_Resultados.setOpaque(false);
         Pln_Resultados.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -66,8 +67,8 @@ public class GUI_Resultados extends javax.swing.JFrame {
         Pln_Resultados.add(lblResultados, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 10, -1, 40));
 
         lblResultadosPartida.setFont(new java.awt.Font("Segoe UI Black", 0, 18)); // NOI18N
-        lblResultadosPartida.setText("jLabel1");
-        Pln_Resultados.add(lblResultadosPartida, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 0, 390, 380));
+        lblResultadosPartida.setText("Resultados");
+        Pln_Resultados.add(lblResultadosPartida, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 0, 320, 380));
 
         lbl_ResultadosNivel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Expli.png"))); // NOI18N
         Pln_Resultados.add(lbl_ResultadosNivel, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 10, 430, 330));

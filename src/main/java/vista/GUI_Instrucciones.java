@@ -58,6 +58,7 @@ public class GUI_Instrucciones extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(600, 420));
+        setResizable(false);
 
         pnlBack.setPreferredSize(new java.awt.Dimension(640, 400));
         pnlBack.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -68,10 +69,9 @@ public class GUI_Instrucciones extends javax.swing.JFrame {
         pnlBack.add(lblInstrucciones, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 0, -1, 40));
 
         lblIntrcionesUsuario.setFont(new java.awt.Font("Segoe UI Black", 0, 14)); // NOI18N
-        lblIntrcionesUsuario.setText("Intruciones");
         lblIntrcionesUsuario.setMaximumSize(new java.awt.Dimension(48, 116));
         lblIntrcionesUsuario.setMinimumSize(new java.awt.Dimension(48, 16));
-        pnlBack.add(lblIntrcionesUsuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 20, 390, 310));
+        pnlBack.add(lblIntrcionesUsuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(110, 30, 380, 300));
 
         lblFondoInstruciones.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/Expli.png"))); // NOI18N
         pnlBack.add(lblFondoInstruciones, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 0, 440, 330));

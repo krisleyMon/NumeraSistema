@@ -26,33 +26,38 @@ public class Registro {
         this.nombre = nombre;
         this.edad = edad;
     }
-    
+
     //Acepta edades de 5 a 70, es un juego para niños, pero puede ser usado por padres
-    public boolean edadValida(int edad){
-        return edad >= 5 && edad <=70;
+    public boolean edadValida(int edad) {
+        return edad >= 5 && edad <= 70;
     }//Fin del metodo
 
     //Devuelve un mensaje según la edad que se registra
-    public String mensajeMotivacional(){
-        if ( edad <=12){
-            return "¡Bienvenido, repasemos y aprendamos juntos, " + nombre + "!";
-        }else if (edad <= 18){
-            return "¡Bienvenido, " + nombre + "! Repasar es una gran forma de aprender.";
-        }else {
+    public String mensajeMotivacional() {
+        if (edad <= 12) {
+
+            return "¡Bienvenido, " + nombre + " repasemos y aprendamos juntos!";
+
+        } else if (edad <= 18) {
+            return "¡Bienvenido, " + nombre + "! Repasar te ayudar a crecer.";
+        } else {
             return "¡Bienvenido, " + nombre + "! Nunca es tarde para aprender.";
         }//Fin else-if
     }//Fin metodo
-    
+
     //Explica el porque una edad es no valida
-    public String mensajeEdadNoValida(int edad){
-        
-        if(edad < 5){
+    public String mensajeEdadNoValida(int edad) {
+
+        if (edad < 5) {
+
             return "No puedes jugar si eres menor a 5 años";
-            
-        } else if (edad > 70){
-            return "Coloca tu edad, sino la sabes preguntale a tus padres";
+
+        } else if (edad > 70) {
+
+            return "Coloca tu edad, sino la sabes preguntale a tus padres.";
+
         }//Fin else-if
         return "";
     }//Fin metodo
-    
+
 }//Fin de la clase

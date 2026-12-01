@@ -24,7 +24,9 @@ public class InfoPartida {
     // Carga la información de los tres niveles
     private void cargarInformacion(Jugador jugador) {
 
-        informacion.add(jugador.getNombre() + " ¡HAS TERMINADO EL NIVEL " +jugador.getNivelActual() + "!"
+
+        informacion.add(jugador.getNombre() + " ¡HAS TERMINADO EL \nNIVEL " +jugador.getNivelActual() + "!"
+
                 + "\nRacha de respuestas correctas: " + jugador.getRacha()
                 + "\nTotal Puntos: " + jugador.getPuntos()
                 + "\n Total de vidas de partida: " + jugador.getVidas()
